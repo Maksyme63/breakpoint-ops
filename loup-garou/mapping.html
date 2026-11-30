@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapping Loup-Garou</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; font-family: -apple-system, system-ui, sans-serif; }
+  body { cursor: none; }
+  body.regle { cursor: default; }
+  #scene { position: fixed; left: 0; top: 0; width: 100%; height: 100%; overflow: hidden; z-index: 1; }
+  /* chaque zone est un carré de 1000 px déformé pour épouser une surface (plafond, mur…) */
+  .zone { position: absolute; left: 0; top: 0; width: 1000px; height: 1000px; transform-origin: 0 0; overflow: hidden; background: #000; }
+  .zone.inactive { display: none; }
+  .zone video { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.9s ease; }
+  .zone video.vue { opacity: 1; }
+  .mire { position: absolute; left: 0; top: 0; width: 100%; height: 100%; box-sizing: border-box; display: none;
+    align-items: center; justify-content: center; font-size: 90px; font-weight: 700; color: #fff; text-shadow: 0 0 20px #000;
+    border: 8px solid var(--c); background-color: rgba(0, 0, 0, 0.35);
+    background-image: linear-gradient(var(--c) 2px, transparent 2px), linear-gradient(90deg, var(--c) 2px, transparent 2px);
+    background-size: 100px 100px; }
+  body.regle .mire { display: flex; }
+  .poignee { position: absolute; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; border: 3px solid #fff;
+    box-sizing: border-box; display: none; z-index: 10; cursor: grab; box-shadow: 0 0 6px #000; }
+  .poignee.choisie { width: 34px; height: 34px; margin: -17px 0 0 -17px; border-color: #ff0; }
+  body.regle .poignee { display: block; }
+  #flash { position: fixed; left: 0; top: 0; right: 0; bottom: 0; background: #fff; opacity: 0; pointer-events: none; z-index: 20; }
+  #panneau { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 30; background: rgba(15, 15, 18, 0.92); color: #eee; font-size: 14px;
+    padding: 14px 16px; border-radius: 10px; display: none; max-width: 380px; line-height: 1.45; }
+  body.regle #panneau { display: block; }
+  body.regle.sans-panneau #panneau { display: none; }
+  #panneau h1 { font-size: 16px; margin: 0 0 8px; }
+  #panneau label { display: block; margin: 4px 0; }
+  #panneau button { margin-top: 8px; margin-right: 6px; font-size: 13px; }
+  #panneau .pastille { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
+  #attente { position: fixed; left: 0; right: 0; top: 46%; text-align: center; color: #777; font-size: 22px; z-index: 5; }
+</style>
+</head>
+<body>
+<div id="scene"></div>
+<div id="flash"></div>
+<div id="attente">🐺 En attente du pad… appuie sur un bouton.</div>
+<div id="panneau">
+  <h1>Réglage du mapping</h1>
+  Glisse les <b>4 coins</b> de chaque zone sur les angles du plafond et des murs.<br>
+  Flèches : ajustement fin du coin choisi (Maj + flèches : plus rapide).<br>
+  <b>R</b> : quitter / reprendre le réglage — <b>F</b> : plein écran — <b>H</b> : cacher / montrer ce panneau.
+  <div id="choixZones"></div>
+  <button id="reinit">Remettre les zones par défaut</button>
+  <div id="etat" style="margin-top:8px;color:#9c9"></div>
+</div>
+<script>
+/* Mapping vidéo : une vidéo différente par surface (plafond, mur gauche, mur droit), synchronisée avec le pad.
+   À ouvrir sur le Mac relié au vidéoprojecteur en HDMI : http://localhost:8000/mapping
+   Vidéos : <bouton ou ambiance>_<zone>.mp4, par ex. nuit_plafond.mp4, nuit_mur_gauche.mp4, foret_mur_droit.mp4.
+   Le plafond reprend la vidéo _2 du vidéoprojecteur si aucune vidéo _plafond n'existe. */
+var ZONES = [
+  { id: "plafond", nom: "Plafond", couleur: "#3fa9ff" },
+  { id: "mur_gauche", nom: "Mur gauche", couleur: "#ff8a3d" },
+  { id: "mur_droit", nom: "Mur droit", couleur: "#7ddc4a" }
+];
+var DEFAUT = {
+  plafond: { actif: true, coins: [[0.1, 0.05], [0.9, 0.05], [0.8, 0.45], [0.2, 0.45]] },
+  mur_gauche: { actif: true, coins: [[0.02, 0.5], [0.45, 0.5], [0.45, 0.95], [0.02, 0.95]] },
+  mur_droit: { actif: true, coins: [[0.55, 0.5], [0.98, 0.5], [0.98, 0.95], [0.55, 0.95]] }
+};
+// mêmes correspondances que l'écran de la TV
+var THEMES = {
+  nuit: "nuit", loups: "foret", attaque: "attaque", petite_fille: "foret", infect: "foret", grand_mechant_loup: "foret",
+  loup_blanc: "foret", chien_loup: "foret", voyante: "cristal", sorciere: "chaudron", cupidon: "coeurs", amoureux: "coeurs",
+  victoire_amoureux: "coeurs", accueil: "braises", fete: "braises", debat: "braises", marche: "braises",
+  maire: "medaille", maire_elu: "medaille", succession: "medaille", vote: "horloge", jour: "aube", matin: "aube",
+  matin_sauve: "aube", matin_2: "aube", matin_3: "aube", sauvee: "aube", victime: "sang", victimes2: "sang", victimes3: "sang",
+  bucher: "flammes", chasseur: "viseur", victoire_village: "victoire", victoire_loups: "victoire_loups",
+  victoire_solitaire: "etincelles", ange: "etincelles", soeurs: "orbes", joueur_de_flute: "spirale", ensorceles: "spirale",
+  enfant_sauvage: "feuilles", renard: "braises", stop: "noir"
+};
+var VIDEO_BOUTON = { montreur_ours: "ours", ancien: "defaut", victoire_loups: "victoire_loup", amoureux: "amoureux_decouvre",
+  fete: "fete_medieval", accueil: "fete_medieval" };
+var NOIR_MIN = 1100; // ms : la nouvelle vidéo apparaît avec les lumières, qui passent par le noir
+
+var config = null, videos = [], scenes = {}, scene = null, nScene, evt = {}, premier = true, choisi = null;
+var zonesEl = {};
+
+function charger(url, ok) {
+  var x = new XMLHttpRequest(); x.open("GET", url + (url.indexOf("?") < 0 ? "?" : "&") + "t=" + Date.now());
+  x.onload = function () { if (x.status === 200) { try { ok(JSON.parse(x.responseText)); } catch (e) {} } };
+  x.send();
+}
+function enregistrer() {
+  var x = new XMLHttpRequest(); x.open("POST", "api/mapping"); x.setRequestHeader("Content-Type", "application/json");
+  x.onload = function () { document.getElementById("etat").textContent = x.status === 200 ? "✔ Réglage enregistré" : "⚠ Non enregistré"; };
+  x.send(JSON.stringify(config));
+}
+
+/* ---------- déformation d'une zone vers ses 4 coins (homographie) ---------- */
+function resoudre(A, b) {
+  var n = b.length, i, r, c;
+  for (i = 0; i < n; i++) {
+    var m = i;
+    for (r = i + 1; r < n; r++) if (Math.abs(A[r][i]) > Math.abs(A[m][i])) m = r;
+    var t = A[i]; A[i] = A[m]; A[m] = t; t = b[i]; b[i] = b[m]; b[m] = t;
+    for (r = i + 1; r < n; r++) { var f = A[r][i] / A[i][i]; for (c = i; c < n; c++) A[r][c] -= f * A[i][c]; b[r] -= f * b[i]; }
+  }
+  var x = []; for (i = n - 1; i >= 0; i--) { var s = b[i]; for (c = i + 1; c < n; c++) s -= A[i][c] * x[c]; x[i] = s / A[i][i]; }
+  return x;
+}
+function matrice(dst) {
+  var src = [[0, 0], [1000, 0], [1000, 1000], [0, 1000]], A = [], b = [];
+  for (var i = 0; i < 4; i++) {
+    var x = src[i][0], y = src[i][1], u = dst[i][0], v = dst[i][1];
+    A.push([x, y, 1, 0, 0, 0, -u * x, -u * y]); b.push(u);
+    A.push([0, 0, 0, x, y, 1, -v * x, -v * y]); b.push(v);
+  }
+  var h = resoudre(A, b);
+  return "matrix3d(" + [h[0], h[3], 0, h[6], h[1], h[4], 0, h[7], 0, 0, 1, 0, h[2], h[5], 0, 1].join(",") + ")";
+}
+function placer() {
+  var L = window.innerWidth, H = window.innerHeight;
+  ZONES.forEach(function (z) {
+    var c = config.zones[z.id], el = zonesEl[z.id];
+    var px = c.coins.map(function (p) { return [p[0] * L, p[1] * H]; });
+    el.boite.style.transform = matrice(px);
+    el.boite.classList.toggle("inactive", !c.actif);
+    el.poignees.forEach(function (p, k) {
+      p.style.left = px[k][0] + "px"; p.style.top = px[k][1] + "px";
+      p.style.display = c.actif && document.body.classList.contains("regle") ? "block" : "none";
+      p.classList.toggle("choisie", !!choisi && choisi.zone === z.id && choisi.coin === k);
+    });
+  });
+}
+
+/* ---------- construction des zones et du réglage ---------- */
+function construire() {
+  var racine = document.getElementById("scene"), choix = document.getElementById("choixZones");
+  ZONES.forEach(function (z) {
+    var boite = document.createElement("div"); boite.className = "zone";
+    var v1 = document.createElement("video"), v2 = document.createElement("video");
+    [v1, v2].forEach(function (v) { v.muted = true; v.loop = true; v.playsInline = true; v.preload = "auto"; boite.appendChild(v); });
+    var mire = document.createElement("div"); mire.className = "mire"; mire.style.setProperty("--c", z.couleur); mire.textContent = z.nom;
+    boite.appendChild(mire); racine.appendChild(boite);
+    var poignees = [0, 1, 2, 3].map(function (k) {
+      var p = document.createElement("div"); p.className = "poignee"; p.style.background = z.couleur;
+      p.addEventListener("pointerdown", function (e) {
+        e.preventDefault(); choisi = { zone: z.id, coin: k }; p.setPointerCapture(e.pointerId); placer();
+        function bouger(ev) {
+          config.zones[z.id].coins[k] = [Math.max(0, Math.min(1, ev.clientX / window.innerWidth)),
+                                         Math.max(0, Math.min(1, ev.clientY / window.innerHeight))];
+          placer();
+        }
+        function lacher() { p.removeEventListener("pointermove", bouger); p.removeEventListener("pointerup", lacher); enregistrer(); }
+        p.addEventListener("pointermove", bouger); p.addEventListener("pointerup", lacher);
+      });
+      document.body.appendChild(p); return p;
+    });
+    zonesEl[z.id] = { boite: boite, videos: [v1, v2], active: null, url: null, jeton: 0, poignees: poignees };
+    var lab = document.createElement("label");
+    lab.innerHTML = '<input type="checkbox"> <span class="pastille" style="background:' + z.couleur + '"></span>' + z.nom;
+    var cb = lab.querySelector("input");
+    cb.addEventListener("change", function () { config.zones[z.id].actif = cb.checked; placer(); enregistrer(); });
+    zonesEl[z.id].case = cb; choix.appendChild(lab);
+  });
+  document.getElementById("reinit").addEventListener("click", function () {
+    config = { zones: JSON.parse(JSON.stringify(DEFAUT)) }; majCases(); placer(); enregistrer();
+  });
+}
+function majCases() { ZONES.forEach(function (z) { zonesEl[z.id].case.checked = config.zones[z.id].actif; }); }
+
+document.addEventListener("keydown", function (e) {
+  var k = e.key.toLowerCase();
+  if (k === "r") { document.body.classList.toggle("regle"); placer(); return; }
+  if (k === "h") { document.body.classList.toggle("sans-panneau"); return; }
+  if (k === "f") { var d = document.documentElement; (d.requestFullscreen || d.webkitRequestFullscreen).call(d); return; }
+  if (!choisi || !document.body.classList.contains("regle")) return;
+  var pas = e.shiftKey ? 10 : 1, p = config.zones[choisi.zone].coins[choisi.coin];
+  var dx = { arrowleft: -1, arrowright: 1 }[k] || 0, dy = { arrowup: -1, arrowdown: 1 }[k] || 0;
+  if (!dx && !dy) return;
+  e.preventDefault();
+  p[0] = Math.max(0, Math.min(1, p[0] + dx * pas / window.innerWidth));
+  p[1] = Math.max(0, Math.min(1, p[1] + dy * pas / window.innerHeight));
+  placer(); clearTimeout(window._sauve); window._sauve = setTimeout(enregistrer, 500);
+});
+window.addEventListener("resize", function () { if (config) placer(); });
+
+/* ---------- choix des vidéos ---------- */
+function nomVideo(u) { return u.split("?")[0].toLowerCase().replace(/-/g, "_"); }
+function trouver(nom) {
+  var ext = ["mp4", "webm", "mov", "m4v"];
+  for (var j = 0; j < ext.length; j++) {
+    var u = nomVideo("videos/" + nom + "." + ext[j]);
+    for (var k = 0; k < videos.length; k++) if (nomVideo(videos[k]) === u) return videos[k];
+  }
+  return null;
+}
+function videoZone(s, zone) {
+  var th = THEMES[s.id] || "defaut";
+  if (th === "noir") return null;
+  var noms = [s.id, VIDEO_BOUTON[s.id], th], i, u;
+  for (i = 0; i < noms.length; i++) if (noms[i] && (u = trouver(noms[i] + "_" + zone))) return u;
+  if (zone === "plafond") for (i = 0; i < noms.length; i++) if (noms[i] && (u = trouver(noms[i] + "_2"))) return u;
+  return null;
+}
+
+/* ---------- changement de scène : fondu par le noir, zone par zone ---------- */
+function changerZone(z, url) {
+  var el = zonesEl[z], debut = Date.now();
+  if (url && url === el.url) return; // même vidéo : elle continue sans coupure
+  var j = ++el.jeton, ancienne = el.active;
+  el.url = url;
+  if (ancienne) {
+    ancienne.classList.remove("vue");
+    setTimeout(function () { if (el.active !== ancienne) try { ancienne.pause(); } catch (e) {} }, 1000);
+  }
+  el.active = null;
+  if (!url) return;
+  var v = ancienne === el.videos[0] ? el.videos[1] : el.videos[0]; // le lecteur libre se charge pendant le fondu
+  v.src = url;
+  var lecture = v.play(); if (lecture && lecture.catch) lecture.catch(function () {});
+  function pret() {
+    if (j !== el.jeton) { v.removeEventListener("timeupdate", pret); return; }
+    if (v.currentTime > 0.2 && Date.now() - debut >= NOIR_MIN) {
+      v.removeEventListener("timeupdate", pret); v.classList.add("vue"); el.active = v;
+    }
+  }
+  v.addEventListener("timeupdate", pret);
+}
+function nouvelleScene(s) {
+  scene = s;
+  document.getElementById("attente").style.display = "none";
+  ZONES.forEach(function (z) { changerZone(z.id, config.zones[z.id].actif ? videoZone(s, z.id) : null); });
+}
+
+function sonder() {
+  charger("api/etat", function (e) {
+    var nouveau = e.scene && (!scene || e.scene !== scene.id || (e.n_scene !== undefined && e.n_scene !== nScene));
+    if (nouveau && scenes[e.scene] && config) nouvelleScene(scenes[e.scene]);
+    nScene = e.n_scene;
+    var n = e.evt || {};
+    if (!premier && (n.eclair || 0) > (evt.eclair || 0)) eclair();
+    evt = n; premier = false;
+  });
+}
+function eclair() {
+  var f = document.getElementById("flash"); f.style.transition = "none"; f.style.opacity = 0.85;
+  setTimeout(function () { f.style.transition = "opacity 0.6s ease"; f.style.opacity = 0; }, 60);
+}
+
+construire();
+charger("scenes.json", function (d) { (d.roles || []).concat(d.scenes || []).forEach(function (s) { scenes[s.id] = s; }); });
+charger("api/videos", function (l) { videos = l || []; if (scene) nouvelleScene(scene); });
+charger("api/mapping", function (m) {
+  var neuf = !(m && m.zones);
+  config = { zones: JSON.parse(JSON.stringify(DEFAUT)) };
+  if (!neuf) ZONES.forEach(function (z) { if (m.zones[z.id]) config.zones[z.id] = m.zones[z.id]; });
+  majCases(); placer();
+  if (neuf) document.body.classList.add("regle"); // premier lancement : on commence par le réglage
+  placer();
+  setInterval(sonder, 200);
+});
+</script>
+</body>
+</html>

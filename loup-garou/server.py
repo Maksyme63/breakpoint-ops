@@ -39,6 +39,7 @@ FICHIERS_AUTORISES = {
     "/ecran": ("ecran.html", "text/html; charset=utf-8"),          # page pour la TV / le projecteur
     "/ecran.html": ("ecran.html", "text/html; charset=utf-8"),
     "/projecteur": ("ecran.html", "text/html; charset=utf-8"),     # même page, avec les vidéos _2
+    "/mapping": ("mapping.html", "text/html; charset=utf-8"),      # projecteur relié au Mac : une vidéo par surface
 }
 TYPES_AUDIO = {".mp3": "audio/mpeg", ".ogg": "audio/ogg", ".wav": "audio/wav", ".m4a": "audio/mp4",
                ".aac": "audio/aac", ".flac": "audio/flac"}
@@ -1058,6 +1059,8 @@ class Handler(BaseHTTPRequestHandler):
                         rel = os.path.relpath(os.path.join(racine, f), ICI).replace(os.sep, "/")
                         noms.append(rel)
             return self.envoyer(200, sorted(noms))
+        if chemin == "/api/mapping":  # réglage des zones du mapping (plafond, murs)
+            return self.envoyer(200, charger_json("mapping.json", {}))
         if chemin == "/api/videos":  # vidéos de l'écran présentes dans videos/
             dossier = os.path.join(ICI, "videos")
             # « ?v=… » change quand le fichier est remplacé : la TV ne rejoue jamais une ancienne version gardée en mémoire
@@ -1092,6 +1095,12 @@ class Handler(BaseHTTPRequestHandler):
         except ValueError:
             donnees = {}
 
+        if chemin == "/api/mapping":  # enregistre la position des zones du mapping
+            if not isinstance(donnees, dict) or not isinstance(donnees.get("zones"), dict) or longueur > 20000:
+                return self.envoyer(400, {"erreur": "réglage invalide"})
+            with open(os.path.join(ICI, "mapping.json"), "w", encoding="utf-8") as f:
+                json.dump({"zones": donnees["zones"]}, f, ensure_ascii=False, indent=1)
+            return self.envoyer(200, {"ok": True})
         if chemin.startswith("/api/scene/"):
             ok = lancer_scene(chemin.rsplit("/", 1)[1], noir=not donnees.get("suite"))
             return self.envoyer(200 if ok else 404, self.etat())
