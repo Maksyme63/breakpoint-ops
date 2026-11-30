@@ -113,7 +113,8 @@ function changerVideo(url, memeVideo, noir) {
     video.addEventListener("timeupdate", pret);
   }, attente);
 }
-var SUFFIXE_ECRAN = "_1"; // _1 = vidéos de la TV, _2 = vidéos du vidéoprojecteur
+// _1 = vidéos de la TV (adresse /ecran), _2 = vidéos du vidéoprojecteur (adresse /projecteur)
+var SUFFIXE_ECRAN = location.pathname.indexOf("projecteur") >= 0 ? "_2" : "_1";
 // Boutons dont la vidéo porte un autre nom que le bouton (choisie d'après les noms du dossier videos)
 var VIDEO_BOUTON = { montreur_ours: "ours", ancien: "defaut", victoire_loups: "victoire_loup", amoureux: "amoureux_decouvre",
   fete: "fete_medieval", accueil: "fete_medieval" };

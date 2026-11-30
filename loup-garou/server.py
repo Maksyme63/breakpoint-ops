@@ -38,6 +38,7 @@ FICHIERS_AUTORISES = {
     "/scenes.json": ("scenes.json", "application/json; charset=utf-8"),
     "/ecran": ("ecran.html", "text/html; charset=utf-8"),          # page pour la TV / le projecteur
     "/ecran.html": ("ecran.html", "text/html; charset=utf-8"),
+    "/projecteur": ("ecran.html", "text/html; charset=utf-8"),     # même page, avec les vidéos _2
 }
 TYPES_AUDIO = {".mp3": "audio/mpeg", ".ogg": "audio/ogg", ".wav": "audio/wav", ".m4a": "audio/mp4",
                ".aac": "audio/aac", ".flac": "audio/flac"}
