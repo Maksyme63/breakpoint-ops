@@ -16,7 +16,7 @@
   .zone video.vue { opacity: 1; }
   .mire { position: absolute; left: 0; top: 0; width: 100%; height: 100%; box-sizing: border-box; display: none;
     align-items: center; justify-content: center; font-size: 90px; font-weight: 700; color: #fff; text-shadow: 0 0 20px #000;
-    border: 8px solid var(--c); background-color: rgba(0, 0, 0, 0.35);
+    border: 24px solid var(--c); background-color: rgba(0, 0, 0, 0.35);
     background-image: linear-gradient(var(--c) 2px, transparent 2px), linear-gradient(90deg, var(--c) 2px, transparent 2px);
     background-size: 100px 100px; }
   body.regle .mire { display: flex; }
@@ -26,7 +26,7 @@
   .poignee.choisie { width: 50px; height: 50px; margin: -25px 0 0 -25px; border-color: #ff0; }
   body.regle .poignee { display: block; }
   #flash { position: fixed; left: 0; top: 0; right: 0; bottom: 0; background: #fff; opacity: 0; pointer-events: none; z-index: 20; }
-  #panneau { position: fixed; left: 50%; top: 50%; z-index: 30; background: rgba(15, 15, 18, 0.92); color: #eee; font-size: 14px;
+  #panneau { position: fixed; left: 50%; top: 50%; z-index: 30; background: rgba(15, 15, 18, 0.92); color: #eee; font-size: 12px;
     padding: 14px 16px; border-radius: 10px; display: none; max-width: 380px; line-height: 1.45; }
   body.regle #panneau { display: block; }
   body.regle.sans-panneau #panneau { display: none; }
@@ -44,13 +44,12 @@
 <div id="flash"></div>
 <div id="attente">🐺 En attente du pad… appuie sur un bouton.</div>
 <div id="panneau">
-  <h1>✥ Réglage du mapping <small style="font-weight:400;color:#aaa">(glisse cette barre pour déplacer)</small></h1>
-  Glisse les <b>4 coins</b> de chaque zone sur les angles du plafond et des murs.<br>
-  Flèches : ajustement fin du coin choisi (Maj + flèches : plus rapide).<br>
-  <b>R</b> : quitter / reprendre le réglage — <b>F</b> : plein écran — <b>H</b> : cacher / montrer ce panneau.
+  <h1>✥ Réglage du mapping <small style="font-weight:400;color:#aaa">(tire cette barre)</small></h1>
+  Glisse les ronds sur les angles du plafond et des murs. Flèches : ajustement fin.<br>
+  <b>R</b> : fin du réglage — <b>F</b> : plein écran — <b>H</b> : cacher ce panneau.
   <div id="choixZones"></div>
   <button id="cacher">Cacher ce panneau (H)</button>
-  <button id="reinit">Remettre les zones par défaut</button>
+  <button id="reinit">Petites zones au centre (tout recommencer)</button>
   <div id="etat" style="margin-top:8px;color:#9c9"></div>
 </div>
 <script>
@@ -63,10 +62,11 @@ var ZONES = [
   { id: "mur_gauche", nom: "Mur gauche", couleur: "#ff8a3d" },
   { id: "mur_droit", nom: "Mur droit", couleur: "#7ddc4a" }
 ];
+// zones de départ petites et au centre : tous les coins sont visibles, on les étire ensuite vers les angles de la pièce
 var DEFAUT = {
-  plafond: { actif: true, coins: [[0.1, 0.05], [0.9, 0.05], [0.8, 0.45], [0.2, 0.45]] },
-  mur_gauche: { actif: true, coins: [[0.02, 0.5], [0.45, 0.5], [0.45, 0.95], [0.02, 0.95]] },
-  mur_droit: { actif: true, coins: [[0.55, 0.5], [0.98, 0.5], [0.98, 0.95], [0.55, 0.95]] }
+  plafond: { actif: true, coins: [[0.43, 0.08], [0.57, 0.08], [0.57, 0.2], [0.43, 0.2]] },
+  mur_gauche: { actif: true, coins: [[0.25, 0.27], [0.4, 0.27], [0.4, 0.39], [0.25, 0.39]] },
+  mur_droit: { actif: true, coins: [[0.6, 0.27], [0.75, 0.27], [0.75, 0.39], [0.6, 0.39]] }
 };
 // mêmes correspondances que l'écran de la TV
 var THEMES = {
@@ -174,7 +174,7 @@ function majCases() { ZONES.forEach(function (z) { zonesEl[z.id].case.checked = 
 (function () {
   var pan = document.getElementById("panneau"), barre = pan.querySelector("h1");
   function centrer() { pan.style.left = Math.max(0, (window.innerWidth - pan.offsetWidth) / 2) + "px";
-    pan.style.top = Math.max(0, (window.innerHeight - pan.offsetHeight) / 2) + "px"; }
+    pan.style.top = Math.max(0, window.innerHeight - pan.offsetHeight - 20) + "px"; } // en bas, sous les zones
   setTimeout(centrer, 50);
   barre.addEventListener("pointerdown", function (e) {
     e.preventDefault(); barre.setPointerCapture(e.pointerId);
