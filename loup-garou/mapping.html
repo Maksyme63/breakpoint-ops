@@ -206,7 +206,8 @@ document.addEventListener("keydown", function (e) {
 window.addEventListener("resize", function () { if (config) placer(); });
 
 /* ---------- choix des vidéos ---------- */
-function nomVideo(u) { return u.split("?")[0].toLowerCase().replace(/-/g, "_"); }
+// tiret, espace (ou %20) et trait de soulignement comptent pareil : « mur gauche » = « mur_gauche »
+function nomVideo(u) { return decodeURIComponent(u.split("?")[0]).toLowerCase().replace(/[-\s]/g, "_"); }
 function trouver(nom) {
   var ext = ["mp4", "webm", "mov", "m4v"];
   for (var j = 0; j < ext.length; j++) {
