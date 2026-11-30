@@ -12,8 +12,9 @@
   /* chaque zone est un carré de 1000 px déformé pour épouser une surface (plafond, mur…) */
   .zone { position: absolute; left: 0; top: 0; width: 1000px; height: 1000px; transform-origin: 0 0; overflow: hidden; background: #000; }
   .zone.inactive { display: none; }
-  .zone video { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.9s ease; }
-  .zone video.vue { opacity: 1; }
+  .zone video, .zone img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.9s ease; }
+  .zone img { object-fit: contain; } /* une image fixe s'affiche en entier */
+  .zone video.vue, .zone img.vue { opacity: 1; }
   .mire { position: absolute; left: 0; top: 0; width: 100%; height: 100%; box-sizing: border-box; display: none;
     align-items: center; justify-content: center; font-size: 90px; font-weight: 700; color: #fff; text-shadow: 0 0 20px #000;
     border: 24px solid var(--c); background-color: rgba(0, 0, 0, 0.35);
@@ -141,6 +142,7 @@ function construire() {
     var boite = document.createElement("div"); boite.className = "zone";
     var v1 = document.createElement("video"), v2 = document.createElement("video");
     [v1, v2].forEach(function (v) { v.muted = true; v.loop = true; v.playsInline = true; v.preload = "auto"; boite.appendChild(v); });
+    var image = document.createElement("img"); boite.appendChild(image);
     var mire = document.createElement("div"); mire.className = "mire"; mire.style.setProperty("--c", z.couleur); mire.textContent = z.nom;
     boite.appendChild(mire); racine.appendChild(boite);
     var poignees = [0, 1, 2, 3].map(function (k) {
@@ -157,7 +159,7 @@ function construire() {
       });
       document.body.appendChild(p); return p;
     });
-    zonesEl[z.id] = { boite: boite, videos: [v1, v2], active: null, url: null, jeton: 0, poignees: poignees };
+    zonesEl[z.id] = { boite: boite, videos: [v1, v2], image: image, active: null, url: null, jeton: 0, poignees: poignees };
     var lab = document.createElement("label");
     lab.innerHTML = '<input type="checkbox"> <span class="pastille" style="background:' + z.couleur + '"></span>' + z.nom;
     var cb = lab.querySelector("input");
@@ -209,7 +211,7 @@ window.addEventListener("resize", function () { if (config) placer(); });
 // tiret, espace (ou %20) et trait de soulignement comptent pareil : « mur gauche » = « mur_gauche »
 function nomVideo(u) { return decodeURIComponent(u.split("?")[0]).toLowerCase().replace(/[-\s]/g, "_"); }
 function trouver(nom) {
-  var ext = ["mp4", "webm", "mov", "m4v"];
+  var ext = ["mp4", "webm", "mov", "m4v", "jpg", "jpeg", "png", "webp", "gif"]; // vidéos, ou image fixe
   for (var j = 0; j < ext.length; j++) {
     var u = nomVideo("videos/" + nom + "." + ext[j]);
     for (var k = 0; k < videos.length; k++) if (nomVideo(videos[k]) === u) return videos[k];
@@ -237,6 +239,13 @@ function changerZone(z, url) {
   }
   el.active = null;
   if (!url) return;
+  if (/\.(jpe?g|png|webp|gif)$/.test(nomVideo(url))) { // image fixe : elle apparaît avec les lumières
+    var im = el.image;
+    if (ancienne === im) im.classList.remove("vue");
+    im.src = url;
+    setTimeout(function () { if (j === el.jeton) { im.classList.add("vue"); el.active = im; } }, NOIR_MIN);
+    return;
+  }
   var v = ancienne === el.videos[0] ? el.videos[1] : el.videos[0]; // le lecteur libre se charge pendant le fondu
   v.src = url;
   var lecture = v.play(); if (lecture && lecture.catch) lecture.catch(function () {});

@@ -44,6 +44,8 @@ FICHIERS_AUTORISES = {
 TYPES_AUDIO = {".mp3": "audio/mpeg", ".ogg": "audio/ogg", ".wav": "audio/wav", ".m4a": "audio/mp4",
                ".aac": "audio/aac", ".flac": "audio/flac"}
 TYPES_VIDEO = {".mp4": "video/mp4", ".webm": "video/webm", ".mov": "video/quicktime", ".m4v": "video/mp4"}
+# images fixes acceptées dans videos/ (utilisées par le mapping, ignorées par la TV)
+TYPES_IMAGE = {".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".webp": "image/webp", ".gif": "image/gif"}
 
 
 def charger_json(nom, defaut=None):
@@ -1064,8 +1066,9 @@ class Handler(BaseHTTPRequestHandler):
         if chemin == "/api/videos":  # vidéos de l'écran présentes dans videos/
             dossier = os.path.join(ICI, "videos")
             # « ?v=… » change quand le fichier est remplacé : la TV ne rejoue jamais une ancienne version gardée en mémoire
+            types = set(TYPES_VIDEO) | set(TYPES_IMAGE)
             noms = sorted(f"videos/{f}?v={int(os.path.getmtime(os.path.join(dossier, f)))}" for f in os.listdir(dossier)
-                          if os.path.splitext(f)[1].lower() in TYPES_VIDEO) if os.path.isdir(dossier) else []
+                          if os.path.splitext(f)[1].lower() in types) if os.path.isdir(dossier) else []
             return self.envoyer(200, noms)
         if chemin in FICHIERS_AUTORISES:
             nom, type_ = FICHIERS_AUTORISES[chemin]
@@ -1083,8 +1086,8 @@ class Handler(BaseHTTPRequestHandler):
             dossier = os.path.realpath(os.path.join(ICI, "videos"))
             fichier = os.path.realpath(os.path.join(ICI, unquote(chemin).lstrip("/")))
             ext = os.path.splitext(fichier)[1].lower()
-            if fichier.startswith(dossier + os.sep) and ext in TYPES_VIDEO and os.path.isfile(fichier):
-                return self.envoyer_fichier(fichier, TYPES_VIDEO[ext])
+            if fichier.startswith(dossier + os.sep) and (ext in TYPES_VIDEO or ext in TYPES_IMAGE) and os.path.isfile(fichier):
+                return self.envoyer_fichier(fichier, TYPES_VIDEO.get(ext) or TYPES_IMAGE[ext])
         self.envoyer(404, {"erreur": "introuvable"})
 
     def do_POST(self):
