@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""Remplace automatiquement les vidéos floues du vidéoprojecteur par des vidéos HD de Pixabay.
+"""Retélécharge en HD les vidéos floues du vidéoprojecteur.
 
 Pour chaque vidéo du dossier videos/ (sauf celles de la TV, en _1) dont l'image fait moins de
-1080 pixels de haut, le script cherche sur Pixabay une vidéo sur fond noir du même thème, en
-1920 × 1080 au minimum, et la télécharge sous le même nom. L'ancienne est rangée dans
-videos_originaux/avant_hd/ (rien n'est perdu).
+1080 pixels de haut, le script retrouve LA MÊME vidéo sur Pixabay (le Mac retient l'adresse d'où
+chaque fichier a été téléchargé, même après l'avoir renommé) et la retélécharge en 1920 × 1080
+ou plus, sous le même nom. L'ancienne est rangée dans videos_originaux/avant_hd/ (rien n'est perdu).
+Si l'origine d'une vidéo est inconnue, elle est laissée telle quelle (ou, avec --theme, remplacée
+par une autre vidéo sur fond noir du même thème).
 
 Il faut une clé gratuite Pixabay : crée un compte sur pixabay.com, puis va sur
 https://pixabay.com/api/docs/ : ta clé est affichée dans la section « Parameters » (key).
@@ -13,7 +15,8 @@ Mets-la dans un fichier pixabay_cle.txt à côté de ce script (il n'est jamais 
 Utilisation (sur le Mac, dans le dossier loup-garou) :
     python3 telecharger_videos.py --apercu    # montre ce qui serait téléchargé, sans rien changer
     python3 telecharger_videos.py             # remplace les vidéos de moins de 1080 pixels
-    python3 telecharger_videos.py --tout      # remplace toutes les vidéos du projecteur
+    python3 telecharger_videos.py --tout      # retélécharge toutes les vidéos du projecteur
+    python3 telecharger_videos.py --theme     # origine inconnue : prendre une vidéo du même thème
 """
 import json
 import os
@@ -77,6 +80,54 @@ def hauteur(chemin):
         return None
 
 
+def origine(*chemins):
+    """Numéro Pixabay de la vidéo, lu dans « Provenance » du fichier (adresse de téléchargement)."""
+    for chemin in chemins:
+        if not chemin or not os.path.exists(chemin):
+            continue
+        try:
+            r = subprocess.run(["mdls", "-raw", "-name", "kMDItemWhereFroms", chemin], capture_output=True, text=True, timeout=10)
+        except (OSError, subprocess.SubprocessError):
+            continue
+        for motif in (r"pixabay\.com/video/\d{4}/\d{2}/\d{2}/(\d+)-",            # fichier récent
+                      r"pixabay\.com/vimeo/\d+/[^\s\"?]*?-(\d+)\.mp4",           # fichier ancien
+                      r"pixabay\.com/(?:[a-z]{2}/)?videos/(?:[^\s\"/]*-)?(\d+)/"):  # page de la vidéo
+            m = re.search(motif, r.stdout)
+            if m:
+                return m.group(1)
+    return None
+
+
+def demander(cle, params):
+    url = "https://pixabay.com/api/videos/?" + urllib.parse.urlencode(dict(params, key=cle))
+    for essai in range(4):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30, context=CONTEXTE_SSL) as r:
+                return json.load(r).get("hits", [])
+        except urllib.error.HTTPError as e:
+            if e.code in (401, 403) or (e.code == 400 and "id" not in params):
+                sys.exit("❌ Clé Pixabay refusée : vérifie le contenu de pixabay_cle.txt.")
+            if e.code == 400:
+                return []  # vidéo retirée de Pixabay
+            if e.code == 429:
+                time.sleep(20 * (essai + 1))
+                continue
+            raise
+    return []
+
+
+def versions_hd(hits):
+    """Pour chaque résultat, sa version en 1080 ou plus (de préférence 1920×1080, légère et nette)."""
+    choix = []
+    for h in hits:
+        tailles = [v for v in (h.get("videos") or {}).values() if v.get("url") and (v.get("height") or 0) >= 1080]
+        if tailles:
+            meilleure = min(tailles, key=lambda v: v["height"])
+            choix.append({"url": meilleure["url"], "hauteur": meilleure["height"], "largeur": meilleure["width"],
+                          "tags": h.get("tags", ""), "page": h.get("pageURL", "")})
+    return choix
+
+
 def decouper(nom):
     """« attaque_mur gauche.mp4 » -> ("attaque", "mur_gauche")."""
     base = os.path.splitext(nom)[0].lower().replace(" ", "_").replace("-", "_")
@@ -87,35 +138,11 @@ def decouper(nom):
 
 
 def chercher(cle, requete, cache={}):
-    if requete in cache:
-        return cache[requete]
-    url = "https://pixabay.com/api/videos/?" + urllib.parse.urlencode(
-        {"key": cle, "q": requete + " black background", "per_page": 50, "safesearch": "true"})
-    for essai in range(4):
-        try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30, context=CONTEXTE_SSL) as r:
-                hits = json.load(r).get("hits", [])
-            break
-        except urllib.error.HTTPError as e:
-            if e.code in (400, 401, 403):
-                sys.exit("❌ Clé Pixabay refusée : vérifie le contenu de pixabay_cle.txt.")
-            if e.code == 429:
-                time.sleep(20 * (essai + 1))
-                continue
-            raise
-    else:
-        hits = []
-    # on garde les vidéos en 1080 ou plus ; de préférence la version 1920×1080 (légère et nette)
-    choix = []
-    for h in hits:
-        tailles = [v for v in (h.get("videos") or {}).values() if v.get("url") and (v.get("height") or 0) >= 1080]
-        if tailles:
-            meilleure = min(tailles, key=lambda v: v["height"])
-            choix.append({"url": meilleure["url"], "hauteur": meilleure["height"], "largeur": meilleure["width"],
-                          "tags": h.get("tags", ""), "page": h.get("pageURL", "")})
-    cache[requete] = choix
-    time.sleep(1)  # on reste poli avec Pixabay
-    return choix
+    if requete not in cache:
+        cache[requete] = versions_hd(demander(cle, {"q": requete + " black background", "per_page": 50,
+                                                    "safesearch": "true"}))
+        time.sleep(1)  # on reste poli avec Pixabay
+    return cache[requete]
 
 
 def telecharger(url, destination):
@@ -127,7 +154,7 @@ def telecharger(url, destination):
 
 
 def main():
-    apercu, tout = "--apercu" in sys.argv, "--tout" in sys.argv
+    apercu, tout, theme = "--apercu" in sys.argv, "--tout" in sys.argv, "--theme" in sys.argv
     cle = cle_pixabay()
     if not cle:
         sys.exit("❌ Pas de clé Pixabay. Crée pixabay_cle.txt (voir l'explication en haut de ce fichier).")
@@ -145,15 +172,29 @@ def main():
         h = hauteur(chemin)
         if not tout and h is not None and h >= 1080:
             continue
-        requete = RECHERCHES.get(base) or base.replace("_", " ")
-        choix = chercher(cle, requete)
-        rang = RANG_ZONE.get(zone, 0)
-        if not choix:
-            print(f"⚠️  {nom} : aucune vidéo HD trouvée pour « {requete} », gardée telle quelle")
+        # 1) la même vidéo, retrouvée grâce à l'adresse de téléchargement mémorisée par le Mac
+        numero = origine(chemin, os.path.join(ICI, "videos_originaux", nom), os.path.join(SAUVEGARDE, nom))
+        c, quoi = None, ""
+        if numero:
+            hd = versions_hd(demander(cle, {"id": numero}))
+            time.sleep(1)
+            if hd:
+                c, quoi = hd[0], "même vidéo"
+            else:
+                print(f"⚠️  {nom} : la vidéo n°{numero} n'existe pas en HD sur Pixabay", end="")
+        # 2) sinon, seulement si on l'a demandé : une autre vidéo du même thème
+        if not c and theme:
+            requete = RECHERCHES.get(base) or base.replace("_", " ")
+            choix = chercher(cle, requete)
+            if choix:
+                c, quoi = choix[RANG_ZONE.get(zone, 0) % len(choix)], f"autre vidéo « {requete} »"
+        if not c:
+            if not numero:
+                print(f"⚠️  {nom} : origine inconnue", end="")
+            print(" -> gardée telle quelle" + ("" if theme else " (ajoute --theme pour la remplacer par une vidéo du même thème)"))
             ignores += 1
             continue
-        c = choix[rang % len(choix)]
-        print(f"{'🔎' if apercu else '⬇️ '} {nom} ({h or '?'} px) -> {c['largeur']}×{c['hauteur']} « {c['tags']} »")
+        print(f"{'🔎' if apercu else '⬇️ '} {nom} ({h or '?'} px) -> {c['largeur']}×{c['hauteur']}, {quoi}")
         if apercu:
             continue
         os.makedirs(SAUVEGARDE, exist_ok=True)
@@ -175,7 +216,7 @@ def main():
         print(f"\n✅ {faits} vidéo(s) remplacée(s) en HD. Anciennes versions : videos_originaux/avant_hd/")
         print("   Recharge la page /mapping pour voir les nouvelles vidéos.")
     if ignores:
-        print(f"   {ignores} vidéo(s) sans équivalent HD trouvé.")
+        print(f"   {ignores} vidéo(s) laissée(s) telle(s) quelle(s).")
 
 
 if __name__ == "__main__":
