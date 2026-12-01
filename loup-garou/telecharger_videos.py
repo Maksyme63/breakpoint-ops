@@ -17,6 +17,7 @@ Utilisation (sur le Mac, dans le dossier loup-garou) :
     python3 telecharger_videos.py             # remplace les vidéos de moins de 1080 pixels
     python3 telecharger_videos.py --tout      # retélécharge toutes les vidéos du projecteur
     python3 telecharger_videos.py --theme     # origine inconnue : prendre une vidéo du même thème
+    python3 telecharger_videos.py --creer chasseur   # crée les vidéos plafond + murs d'un bouton qui n'en a pas
 """
 import json
 import os
@@ -52,7 +53,7 @@ RECHERCHES = {
     "maire_elu": "golden confetti", "fete_medieval": "fire sparks embers", "braises": "embers", "debat": "smoke",
     "horloge": "clock", "aube": "sun rays light leaks", "sang": "blood drops", "flammes": "fire flames",
     "suspense": "dark smoke", "victoire_village": "fireworks", "victoire_loup": "red smoke", "victoire_loups": "red smoke",
-    "victoire_solitaire": "lightning", "chasseur": "crosshair", "chien_loup": "wolf",
+    "victoire_solitaire": "lightning", "chasseur": "crosshair target", "chien_loup": "wolf",
 }
 # une vidéo différente par surface : le plafond prend le 1er résultat, les murs les suivants
 RANG_ZONE = {"2": 0, "plafond": 0, "mur_gauche": 1, "mur_droit": 2}
@@ -160,6 +161,8 @@ def main():
         sys.exit("❌ Pas de clé Pixabay. Crée pixabay_cle.txt (voir l'explication en haut de ce fichier).")
     if not os.path.isdir(VIDEOS):
         sys.exit("❌ Dossier videos introuvable.")
+    if "--creer" in sys.argv:
+        return creer(cle, sys.argv[sys.argv.index("--creer") + 1:], apercu)
     fichiers = sorted(f for f in os.listdir(VIDEOS) if f.lower().endswith(EXT))
     faits = ignores = 0
     for nom in fichiers:
@@ -217,6 +220,34 @@ def main():
         print("   Recharge la page /mapping pour voir les nouvelles vidéos.")
     if ignores:
         print(f"   {ignores} vidéo(s) laissée(s) telle(s) quelle(s).")
+
+
+def creer(cle, noms, apercu):
+    """Crée <nom>_plafond, <nom>_mur_gauche et <nom>_mur_droit (vidéos HD du thème) s'ils n'existent pas."""
+    noms = [n for n in noms if not n.startswith("--")]
+    if not noms:
+        sys.exit("Indique le nom du bouton, par exemple : python3 telecharger_videos.py --creer chasseur")
+    existants = {decouper(f) for f in os.listdir(VIDEOS)}
+    for nom in noms:
+        nom = nom.lower()
+        requete = RECHERCHES.get(nom) or nom.replace("_", " ")
+        choix = chercher(cle, requete)
+        if not choix:
+            print(f"⚠️  aucune vidéo HD trouvée pour « {requete} »")
+            continue
+        for zone in ("plafond", "mur_gauche", "mur_droit"):
+            if (nom, zone) in existants:
+                print(f"   {nom}_{zone} existe déjà, gardée")
+                continue
+            c = choix[RANG_ZONE[zone] % len(choix)]
+            print(f"{'🔎' if apercu else '⬇️ '} {nom}_{zone}.mp4 -> {c['largeur']}×{c['hauteur']} « {c['tags']} »")
+            if not apercu:
+                try:
+                    telecharger(c["url"], os.path.join(VIDEOS, f"{nom}_{zone}.mp4"))
+                except Exception as e:  # noqa: BLE001
+                    print(f"   ! échec ({e})")
+    print("\nAperçu seulement : relance sans --apercu pour télécharger." if apercu
+          else "\n✅ Terminé. Recharge la page /mapping.")
 
 
 if __name__ == "__main__":
