@@ -2611,9 +2611,6 @@
     {
      "scene": "victime",
      "duree": 12
-    },
-    {
-     "scene": "debat"
     }
    ]
   },
@@ -2670,9 +2667,6 @@
     {
      "scene": "sauvee",
      "duree": 8
-    },
-    {
-     "scene": "debat"
     }
    ]
   },
@@ -2729,9 +2723,6 @@
     {
      "scene": "victimes2",
      "duree": 15
-    },
-    {
-     "scene": "debat"
     }
    ]
   },
@@ -2788,9 +2779,6 @@
     {
      "scene": "victimes3",
      "duree": 18
-    },
-    {
-     "scene": "debat"
     }
    ]
   },

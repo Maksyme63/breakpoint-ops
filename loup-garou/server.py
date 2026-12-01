@@ -471,9 +471,11 @@ class Pilote(threading.Thread):
         return self.changement.wait(max(0.0, duree))
 
     def lum(self, valeur):
+        # page /mapping ouverte : toutes les lumières baissent pour mieux voir les projections
+        facteur = INTENSITE_AVEC_MAPPING if time.time() - ETAT.get("mapping_vu", 0) < 5 else 1.0
         if self.position == "cuisine" and getattr(self, "ruban_max", False):
-            return 100  # le ruban en hauteur toujours au plus fort, pour bien le voir
-        return max(1, min(100, valeur * ETAT["luminosite"] / 100.0))
+            return max(1, 100 * facteur)  # le ruban en hauteur toujours au plus fort, pour bien le voir
+        return max(1, min(100, valeur * ETAT["luminosite"] / 100.0 * facteur))
 
     def appliquer(self, etape):
         if etape == "eteint" or etape.get("eteint"):
@@ -852,6 +854,7 @@ def scenes():
 
 
 VITESSE_FONDU_NOIR = 0x55  # vitesse de la respiration intégrée (descente/remontée), plus grand = plus rapide
+INTENSITE_AVEC_MAPPING = 0.5  # lumières à 50 % de leur intensité quand la page /mapping est ouverte
 RETARD_RUBAN = 0.5         # secondes avant que le ruban prenne la couleur de la nouvelle scène
 MONTEE_RESPIRATION = 1.3   # secondes laissées à la remontée avant que la scène prenne la main
 NOIR_ENTRE_SCENES = 1.1  # secondes : les lumières descendent lentement au noir, puis la scène remonte avec la vidéo
@@ -1051,6 +1054,8 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         chemin = self.path.split("?")[0]
         if chemin == "/api/etat":
+            if "mapping=1" in self.path:
+                ETAT["mapping_vu"] = time.time()  # le mapping tourne : lumières adoucies
             return self.envoyer(200, self.etat())
         if chemin == "/api/sons":  # fichiers audio présents dans sounds/ (et sounds/lib, sounds/voix)
             dossier = os.path.join(ICI, "sounds")

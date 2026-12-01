@@ -265,7 +265,7 @@ function nouvelleScene(s) {
 }
 
 function sonder() {
-  charger("api/etat", function (e) {
+  charger("api/etat?mapping=1", function (e) {
     var nouveau = e.scene && (!scene || e.scene !== scene.id || (e.n_scene !== undefined && e.n_scene !== nScene));
     if (nouveau && scenes[e.scene] && config) nouvelleScene(scenes[e.scene]);
     nScene = e.n_scene;
