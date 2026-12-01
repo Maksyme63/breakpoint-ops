@@ -9,8 +9,9 @@
   body { cursor: none; }
   body.regle { cursor: default; }
   #scene { position: fixed; left: 0; top: 0; width: 100%; height: 100%; overflow: hidden; z-index: 1; }
-  /* chaque zone est un carré de 1000 px déformé pour épouser une surface (plafond, mur…) */
-  .zone { position: absolute; left: 0; top: 0; width: 1000px; height: 1000px; transform-origin: 0 0; overflow: hidden; background: #000; }
+  /* chaque zone est une image 1920×1080 (pleine définition, format des vidéos) déformée pour épouser une surface :
+     la vidéo n'est jamais rendue plus petite puis agrandie, donc elle reste nette */
+  .zone { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden; background: #000; }
   .zone.inactive { display: none; }
   .zone video, .zone img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.9s ease; }
   .zone img { object-fit: contain; } /* une image fixe s'affiche en entier */
@@ -111,7 +112,7 @@ function resoudre(A, b) {
   return x;
 }
 function matrice(dst) {
-  var src = [[0, 0], [1000, 0], [1000, 1000], [0, 1000]], A = [], b = [];
+  var src = [[0, 0], [1920, 0], [1920, 1080], [0, 1080]], A = [], b = [];
   for (var i = 0; i < 4; i++) {
     var x = src[i][0], y = src[i][1], u = dst[i][0], v = dst[i][1];
     A.push([x, y, 1, 0, 0, 0, -u * x, -u * y]); b.push(u);
