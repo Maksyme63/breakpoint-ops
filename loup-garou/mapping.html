@@ -212,7 +212,7 @@ window.addEventListener("resize", function () { if (config) placer(); });
 // tiret, espace (ou %20) et trait de soulignement comptent pareil : « mur gauche » = « mur_gauche »
 function nomVideo(u) { return decodeURIComponent(u.split("?")[0]).toLowerCase().replace(/[-\s]/g, "_"); }
 function trouver(nom) {
-  var ext = ["mp4", "webm", "mov", "m4v", "jpg", "jpeg", "png", "webp", "gif"]; // vidéos, ou image fixe
+  var ext = ["mp4", "webm", "mov", "m4v", "jpg", "jpeg", "png", "webp", "gif", "avif", "heic"]; // vidéos, ou image fixe
   for (var j = 0; j < ext.length; j++) {
     var u = nomVideo("videos/" + nom + "." + ext[j]);
     for (var k = 0; k < videos.length; k++) if (nomVideo(videos[k]) === u) return videos[k];
@@ -240,7 +240,7 @@ function changerZone(z, url) {
   }
   el.active = null;
   if (!url) return;
-  if (/\.(jpe?g|png|webp|gif)$/.test(nomVideo(url))) { // image fixe : elle apparaît avec les lumières
+  if (/\.(jpe?g|png|webp|gif|avif|heic)$/.test(nomVideo(url))) { // image fixe : elle apparaît avec les lumières
     var im = el.image;
     if (ancienne === im) im.classList.remove("vue");
     im.src = url;

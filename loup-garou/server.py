@@ -45,7 +45,8 @@ TYPES_AUDIO = {".mp3": "audio/mpeg", ".ogg": "audio/ogg", ".wav": "audio/wav", "
                ".aac": "audio/aac", ".flac": "audio/flac"}
 TYPES_VIDEO = {".mp4": "video/mp4", ".webm": "video/webm", ".mov": "video/quicktime", ".m4v": "video/mp4"}
 # images fixes acceptées dans videos/ (utilisées par le mapping, ignorées par la TV)
-TYPES_IMAGE = {".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".webp": "image/webp", ".gif": "image/gif"}
+TYPES_IMAGE = {".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".webp": "image/webp", ".gif": "image/gif",
+               ".avif": "image/avif", ".heic": "image/heic"}
 
 
 def charger_json(nom, defaut=None):
