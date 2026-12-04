@@ -2225,40 +2225,244 @@
    "couleur": "#f2a516",
    "grand": true,
    "lumiere": {
-    "mode": "fade",
-    "duree": 8,
+    "mode": "fondu_natif",
     "etapes": [
      {
       "couleur": [
-       10,
+       20,
        30,
-       160
+       140
       ],
-      "lum": 10
+      "lum": 5
+     },
+     {
+      "couleur": [
+       110,
+       40,
+       150
+      ],
+      "lum": 9
      },
      {
       "couleur": [
        255,
-       60,
-       20
+       90,
+       110
       ],
-      "lum": 40
+      "lum": 15
      },
      {
       "couleur": [
        255,
-       160,
-       50
+       110,
+       30
       ],
-      "lum": 75
+      "lum": 22
      },
      {
-      "blanc": true,
-      "lum": 60,
-      "temp": 40
+      "couleur": [
+       255,
+       170,
+       70
+      ],
+      "lum": 30
      }
     ],
+    "vitesse": 48,
+    "duree": 10,
     "par_position": {
+     "canape_g": {
+      "mode": "fondu_natif",
+      "etapes": [
+       {
+        "couleur": [
+         20,
+         30,
+         140
+        ],
+        "lum": 5
+       },
+       {
+        "couleur": [
+         110,
+         40,
+         150
+        ],
+        "lum": 9
+       },
+       {
+        "couleur": [
+         255,
+         90,
+         110
+        ],
+        "lum": 15
+       },
+       {
+        "couleur": [
+         255,
+         110,
+         30
+        ],
+        "lum": 22
+       },
+       {
+        "couleur": [
+         255,
+         170,
+         70
+        ],
+        "lum": 30
+       }
+      ],
+      "vitesse": 48,
+      "duree": 10,
+      "delai": 0.0
+     },
+     "tv_g": {
+      "mode": "fondu_natif",
+      "etapes": [
+       {
+        "couleur": [
+         20,
+         30,
+         140
+        ],
+        "lum": 5
+       },
+       {
+        "couleur": [
+         110,
+         40,
+         150
+        ],
+        "lum": 9
+       },
+       {
+        "couleur": [
+         255,
+         90,
+         110
+        ],
+        "lum": 15
+       },
+       {
+        "couleur": [
+         255,
+         110,
+         30
+        ],
+        "lum": 22
+       },
+       {
+        "couleur": [
+         255,
+         170,
+         70
+        ],
+        "lum": 30
+       }
+      ],
+      "vitesse": 48,
+      "duree": 10,
+      "delai": 0.7
+     },
+     "tv_d": {
+      "mode": "fondu_natif",
+      "etapes": [
+       {
+        "couleur": [
+         20,
+         30,
+         140
+        ],
+        "lum": 5
+       },
+       {
+        "couleur": [
+         110,
+         40,
+         150
+        ],
+        "lum": 9
+       },
+       {
+        "couleur": [
+         255,
+         90,
+         110
+        ],
+        "lum": 15
+       },
+       {
+        "couleur": [
+         255,
+         110,
+         30
+        ],
+        "lum": 22
+       },
+       {
+        "couleur": [
+         255,
+         170,
+         70
+        ],
+        "lum": 30
+       }
+      ],
+      "vitesse": 48,
+      "duree": 10,
+      "delai": 1.4
+     },
+     "canape_d": {
+      "mode": "fondu_natif",
+      "etapes": [
+       {
+        "couleur": [
+         20,
+         30,
+         140
+        ],
+        "lum": 5
+       },
+       {
+        "couleur": [
+         110,
+         40,
+         150
+        ],
+        "lum": 9
+       },
+       {
+        "couleur": [
+         255,
+         90,
+         110
+        ],
+        "lum": 15
+       },
+       {
+        "couleur": [
+         255,
+         110,
+         30
+        ],
+        "lum": 22
+       },
+       {
+        "couleur": [
+         255,
+         170,
+         70
+        ],
+        "lum": 30
+       }
+      ],
+      "vitesse": 48,
+      "duree": 10,
+      "delai": 2.1
+     },
      "cuisine": {
       "mode": "white",
       "lum": 60,
@@ -2292,143 +2496,7 @@
         "duree": 3.5
        }
       ],
-      "ruban_lum": 60
-     },
-     "canape_g": {
-      "mode": "white",
-      "lum": 60,
-      "temp": 40,
-      "intro": [
-       {
-        "couleur": [
-         10,
-         30,
-         160
-        ],
-        "lum": 10,
-        "duree": 1.5
-       },
-       {
-        "couleur": [
-         255,
-         100,
-         30
-        ],
-        "lum": 50,
-        "duree": 3.0
-       },
-       {
-        "couleur": [
-         255,
-         180,
-         70
-        ],
-        "lum": 55,
-        "duree": 3.5
-       }
-      ]
-     },
-     "tv_g": {
-      "mode": "white",
-      "lum": 60,
-      "temp": 40,
-      "intro": [
-       {
-        "couleur": [
-         10,
-         30,
-         160
-        ],
-        "lum": 10,
-        "duree": 2.2
-       },
-       {
-        "couleur": [
-         255,
-         100,
-         30
-        ],
-        "lum": 50,
-        "duree": 3.0
-       },
-       {
-        "couleur": [
-         255,
-         180,
-         70
-        ],
-        "lum": 55,
-        "duree": 2.8
-       }
-      ]
-     },
-     "tv_d": {
-      "mode": "white",
-      "lum": 60,
-      "temp": 40,
-      "intro": [
-       {
-        "couleur": [
-         10,
-         30,
-         160
-        ],
-        "lum": 10,
-        "duree": 2.9
-       },
-       {
-        "couleur": [
-         255,
-         100,
-         30
-        ],
-        "lum": 50,
-        "duree": 3.0
-       },
-       {
-        "couleur": [
-         255,
-         180,
-         70
-        ],
-        "lum": 55,
-        "duree": 2.1
-       }
-      ]
-     },
-     "canape_d": {
-      "mode": "white",
-      "lum": 60,
-      "temp": 40,
-      "intro": [
-       {
-        "couleur": [
-         10,
-         30,
-         160
-        ],
-        "lum": 10,
-        "duree": 3.5999999999999996
-       },
-       {
-        "couleur": [
-         255,
-         100,
-         30
-        ],
-        "lum": 50,
-        "duree": 3.0
-       },
-       {
-        "couleur": [
-         255,
-         180,
-         70
-        ],
-        "lum": 55,
-        "duree": 1.4000000000000004
-       }
-      ]
+      "ruban_lum": 35
      }
     }
    },
