@@ -1117,7 +1117,10 @@ class Handler(BaseHTTPRequestHandler):
             if not isinstance(donnees, dict) or not isinstance(donnees.get("zones"), dict) or longueur > 20000:
                 return self.envoyer(400, {"erreur": "réglage invalide"})
             with open(os.path.join(ICI, "mapping.json"), "w", encoding="utf-8") as f:
-                json.dump({"zones": donnees["zones"]}, f, ensure_ascii=False, indent=1)
+                reglage = {"zones": donnees["zones"]}
+                if isinstance(donnees.get("fondu"), (int, float)):
+                    reglage["fondu"] = max(0, min(30, donnees["fondu"]))  # bords adoucis
+                json.dump(reglage, f, ensure_ascii=False, indent=1)
             return self.envoyer(200, {"ok": True})
         if chemin.startswith("/api/scene/"):
             ok = lancer_scene(chemin.rsplit("/", 1)[1], noir=not donnees.get("suite"))
