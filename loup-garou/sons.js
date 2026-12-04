@@ -918,9 +918,12 @@
     return vs.sort((a, b) => score(b) - score(a))[0];
   }
   let niveauSousVoix = 0.28;  // niveau de la musique quand le narrateur parle (réglable par scène)
+  // niveau de la musique une fois le narrateur fini : plus bas dans les scènes où le village discute
+  let niveauApresVoix = 1;
   function attenuerAmbiance(oui) {
-    if (canard) canard.gain.setTargetAtTime(oui ? niveauSousVoix : 1, ctx.currentTime, 0.35);
-    else if (busScene) busScene.gain.setTargetAtTime(oui ? niveauSousVoix : 1, ctx.currentTime, 0.35);
+    const cible = oui ? niveauSousVoix : niveauApresVoix;
+    if (canard) canard.gain.setTargetAtTime(cible, ctx.currentTime, 0.35);
+    else if (busScene) busScene.gain.setTargetAtTime(cible, ctx.currentTime, 0.35);
   }
   function arreterVoix() {
     jetonVoix++;
@@ -1051,6 +1054,8 @@
     init();
     toutArreter(false);
     niveauSousVoix = scene.attenuation ?? 0.28;
+    niveauApresVoix = 1; attenuerAmbiance(false);       // chaque scène démarre à plein volume…
+    niveauApresVoix = scene.volume_parole ?? 1;          // …puis reste basse après le narrateur si le village parle
     if (fichierDisponible && scene.fichier) {
       // Le fichier de la scène passe par la table de mixage : il baisse quand le narrateur parle
       // et suit le curseur Musique & ambiances.
@@ -1084,9 +1089,9 @@
       if (scene.voix && scene.voix.reveil) liste.push([scene.id, "reveil", scene.voix.reveil]);
       if (dodo && scene.dodo_apres) liste.push(dodo);  // ex. l'attaque, puis « les loups se rendorment »
       if (liste.length) return narrer(liste, scene.voix_delai || 0);
-      else { arreterVoix(); setTimeout(() => signal("surFinVoix"), 300); }
+      else { arreterVoix(); setTimeout(() => { attenuerAmbiance(false); signal("surFinVoix"); }, 300); }
     } else {
-      setTimeout(() => signal("surFinVoix"), 300);  // sans narrateur : on passe directement à la suite
+      setTimeout(() => { attenuerAmbiance(false); signal("surFinVoix"); }, 300);  // sans narrateur : on passe directement à la suite
     }
   }
 

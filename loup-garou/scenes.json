@@ -1741,8 +1741,10 @@
     "reveil": "Avant toute chose, le village doit se choisir un maire. Que les candidats se présentent… Le maire portera la médaille, et sa voix comptera double lors des votes."
    },
    "volumes": {
-    "fanfare": 0.85
-   }
+    "fanfare": 0.5
+   },
+   "volume_fichier": 0.5,
+   "volume_parole": 0.3
   },
   {
    "id": "maire_elu",
@@ -2387,7 +2389,8 @@
     "medieval": 0.2,
     "marche": 0.3
    },
-   "volume_fichier": 0.5
+   "volume_fichier": 0.5,
+   "volume_parole": 0.3
   },
   {
    "id": "vote",
@@ -2435,7 +2438,8 @@
    "voix_delai": 20,
    "couper_apres_voix": [
     "horloge"
-   ]
+   ],
+   "volume_parole": 0.3
   },
   {
    "id": "bucher",
