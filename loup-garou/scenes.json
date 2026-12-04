@@ -2459,7 +2459,7 @@
     "intro": [
      {
       "blanc": true,
-      "lum": 100,
+      "lum": 40,
       "duree": 0.15
      },
      {
@@ -2468,7 +2468,7 @@
      },
      {
       "blanc": true,
-      "lum": 100,
+      "lum": 40,
       "duree": 0.15
      },
      {
@@ -2498,7 +2498,7 @@
         0,
         0
        ],
-       "lum": 70
+       "lum": 100
       }
      },
      "cuisine": {
@@ -2542,7 +2542,19 @@
     "mode": "white",
     "lum": 30,
     "temp": 30,
-    "ruban_lum": 35
+    "ruban_lum": 35,
+    "par_position": {
+     "cuisine": {
+      "mode": "static",
+      "couleur": [
+       255,
+       110,
+       20
+      ],
+      "lum": 35,
+      "ruban_lum": 35
+     }
+    }
    },
    "sons": [
     "medieval",
@@ -2975,7 +2987,7 @@
     "intro": [
      {
       "blanc": true,
-      "lum": 100,
+      "lum": 40,
       "duree": 0.15
      },
      {
@@ -2984,7 +2996,7 @@
      },
      {
       "blanc": true,
-      "lum": 100,
+      "lum": 40,
       "duree": 0.15
      },
      {
@@ -3014,7 +3026,7 @@
         0,
         0
        ],
-       "lum": 70
+       "lum": 100
       }
      },
      "cuisine": {
@@ -3065,7 +3077,7 @@
     "intro": [
      {
       "blanc": true,
-      "lum": 100,
+      "lum": 40,
       "duree": 0.15
      },
      {
@@ -3074,7 +3086,7 @@
      },
      {
       "blanc": true,
-      "lum": 100,
+      "lum": 40,
       "duree": 0.15
      },
      {
@@ -3104,7 +3116,7 @@
         0,
         0
        ],
-       "lum": 70
+       "lum": 100
       }
      },
      "cuisine": {
