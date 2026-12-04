@@ -2225,31 +2225,23 @@
    "couleur": "#f2a516",
    "grand": true,
    "lumiere": {
-    "mode": "fondu_natif",
-    "etapes": [
+    "mode": "static",
+    "couleur": [
+     255,
+     170,
+     70
+    ],
+    "lum": 30,
+    "ruban_lum": 35,
+    "intro": [
      {
       "couleur": [
        20,
        30,
        140
       ],
-      "lum": 5
-     },
-     {
-      "couleur": [
-       110,
-       40,
-       150
-      ],
-      "lum": 9
-     },
-     {
-      "couleur": [
-       255,
-       90,
-       110
-      ],
-      "lum": 15
+      "lum": 8,
+      "duree": 3.0
      },
      {
       "couleur": [
@@ -2257,248 +2249,10 @@
        110,
        30
       ],
-      "lum": 22
-     },
-     {
-      "couleur": [
-       255,
-       170,
-       70
-      ],
-      "lum": 30
+      "lum": 20,
+      "duree": 3.0
      }
-    ],
-    "vitesse": 48,
-    "duree": 10,
-    "par_position": {
-     "canape_g": {
-      "mode": "fondu_natif",
-      "etapes": [
-       {
-        "couleur": [
-         20,
-         30,
-         140
-        ],
-        "lum": 5
-       },
-       {
-        "couleur": [
-         110,
-         40,
-         150
-        ],
-        "lum": 9
-       },
-       {
-        "couleur": [
-         255,
-         90,
-         110
-        ],
-        "lum": 15
-       },
-       {
-        "couleur": [
-         255,
-         110,
-         30
-        ],
-        "lum": 22
-       },
-       {
-        "couleur": [
-         255,
-         170,
-         70
-        ],
-        "lum": 30
-       }
-      ],
-      "vitesse": 48,
-      "duree": 10,
-      "delai": 0.0
-     },
-     "tv_g": {
-      "mode": "fondu_natif",
-      "etapes": [
-       {
-        "couleur": [
-         20,
-         30,
-         140
-        ],
-        "lum": 5
-       },
-       {
-        "couleur": [
-         110,
-         40,
-         150
-        ],
-        "lum": 9
-       },
-       {
-        "couleur": [
-         255,
-         90,
-         110
-        ],
-        "lum": 15
-       },
-       {
-        "couleur": [
-         255,
-         110,
-         30
-        ],
-        "lum": 22
-       },
-       {
-        "couleur": [
-         255,
-         170,
-         70
-        ],
-        "lum": 30
-       }
-      ],
-      "vitesse": 48,
-      "duree": 10,
-      "delai": 0.7
-     },
-     "tv_d": {
-      "mode": "fondu_natif",
-      "etapes": [
-       {
-        "couleur": [
-         20,
-         30,
-         140
-        ],
-        "lum": 5
-       },
-       {
-        "couleur": [
-         110,
-         40,
-         150
-        ],
-        "lum": 9
-       },
-       {
-        "couleur": [
-         255,
-         90,
-         110
-        ],
-        "lum": 15
-       },
-       {
-        "couleur": [
-         255,
-         110,
-         30
-        ],
-        "lum": 22
-       },
-       {
-        "couleur": [
-         255,
-         170,
-         70
-        ],
-        "lum": 30
-       }
-      ],
-      "vitesse": 48,
-      "duree": 10,
-      "delai": 1.4
-     },
-     "canape_d": {
-      "mode": "fondu_natif",
-      "etapes": [
-       {
-        "couleur": [
-         20,
-         30,
-         140
-        ],
-        "lum": 5
-       },
-       {
-        "couleur": [
-         110,
-         40,
-         150
-        ],
-        "lum": 9
-       },
-       {
-        "couleur": [
-         255,
-         90,
-         110
-        ],
-        "lum": 15
-       },
-       {
-        "couleur": [
-         255,
-         110,
-         30
-        ],
-        "lum": 22
-       },
-       {
-        "couleur": [
-         255,
-         170,
-         70
-        ],
-        "lum": 30
-       }
-      ],
-      "vitesse": 48,
-      "duree": 10,
-      "delai": 2.1
-     },
-     "cuisine": {
-      "mode": "white",
-      "lum": 60,
-      "temp": 40,
-      "intro": [
-       {
-        "couleur": [
-         160,
-         20,
-         0
-        ],
-        "lum": 100,
-        "duree": 1.0
-       },
-       {
-        "couleur": [
-         255,
-         80,
-         0
-        ],
-        "lum": 100,
-        "duree": 2.0
-       },
-       {
-        "couleur": [
-         255,
-         170,
-         40
-        ],
-        "lum": 100,
-        "duree": 3.5
-       }
-      ],
-      "ruban_lum": 35
-     }
-    }
+    ]
    },
    "sons": [
     "coq",
