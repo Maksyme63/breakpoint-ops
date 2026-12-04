@@ -2630,9 +2630,10 @@
     "reveil": "Le village se rassemble sur la place. Parlez, accusez, défendez-vous… Les loups sont parmi vous."
    },
    "volumes": {
-    "medieval": 0.35,
-    "marche": 0.5
-   }
+    "medieval": 0.2,
+    "marche": 0.3
+   },
+   "volume_fichier": 0.5
   },
   {
    "id": "vote",
