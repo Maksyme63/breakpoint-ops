@@ -2492,13 +2492,10 @@
      "au_hasard": {
       "nombre": 1,
       "spec": {
-       "mode": "static",
-       "couleur": [
-        200,
-        0,
-        0
-       ],
-       "lum": 100
+       "mode": "white",
+       "lum": 100,
+       "temp": 60,
+       "pleine_puissance": true
       }
      },
      "cuisine": {
@@ -3020,13 +3017,10 @@
      "au_hasard": {
       "nombre": 2,
       "spec": {
-       "mode": "static",
-       "couleur": [
-        200,
-        0,
-        0
-       ],
-       "lum": 100
+       "mode": "white",
+       "lum": 100,
+       "temp": 60,
+       "pleine_puissance": true
       }
      },
      "cuisine": {
@@ -3110,13 +3104,10 @@
      "au_hasard": {
       "nombre": 3,
       "spec": {
-       "mode": "static",
-       "couleur": [
-        200,
-        0,
-        0
-       ],
-       "lum": 100
+       "mode": "white",
+       "lum": 100,
+       "temp": 60,
+       "pleine_puissance": true
       }
      },
      "cuisine": {

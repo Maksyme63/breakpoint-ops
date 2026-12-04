@@ -474,6 +474,8 @@ class Pilote(threading.Thread):
     def lum(self, valeur):
         # page /mapping ouverte : toutes les lumières baissent pour mieux voir les projections
         facteur = INTENSITE_AVEC_MAPPING if time.time() - ETAT.get("mapping_vu", 0) < 5 else 1.0
+        if getattr(self, "pleine_puissance", False):
+            facteur = 1.0  # ex. la lampe qui dévoile la victime : jamais baissée
         if self.position == "cuisine" and getattr(self, "ruban_max", False):
             # le ruban en hauteur au plus fort pour bien le voir (ou à « ruban_lum » si la scène le demande)
             return max(1, float(getattr(self, "ruban_lum", 100)) * facteur)
@@ -536,6 +538,7 @@ class Pilote(threading.Thread):
         spec = prog.spec
         self.ruban_max = spec.get("mode", "static") not in ("battement", "pulse", "eclair", "off")
         self.ruban_lum = spec.get("ruban_lum", 100)
+        self.pleine_puissance = bool(spec.get("pleine_puissance"))
         pas = float(CONFIG["intervalle_effets"])
 
         # Séquence d'intro (flashs, noir…) jouée en même temps sur toutes les ampoules
