@@ -27,8 +27,8 @@
      0,
      0
     ],
-    "lum_base": 40,
-    "lum_flash": 100,
+    "lum_base": 28,
+    "lum_flash": 75,
     "periode": 1.3,
     "yeux": true,
     "intro": [
@@ -97,8 +97,8 @@
          0,
          0
         ],
-        "lum": 100,
-        "duree": 0.35,
+        "lum": 70,
+        "duree": 0.3,
         "vite": true
        },
        {
@@ -108,14 +108,14 @@
          0
         ],
         "lum": 5,
-        "duree": 0.53,
+        "duree": 0.35,
         "vite": true
        },
        {
         "blanc": true,
-        "lum": 100,
+        "lum": 70,
         "temp": 100,
-        "duree": 0.35,
+        "duree": 0.3,
         "vite": true
        },
        {
@@ -125,7 +125,7 @@
          0
         ],
         "lum": 5,
-        "duree": 0.53,
+        "duree": 0.35,
         "vite": true
        },
        {
@@ -134,8 +134,8 @@
          0,
          0
         ],
-        "lum": 100,
-        "duree": 0.35,
+        "lum": 70,
+        "duree": 0.3,
         "vite": true
        },
        {
@@ -145,14 +145,14 @@
          0
         ],
         "lum": 5,
-        "duree": 0.53,
+        "duree": 0.35,
         "vite": true
        },
        {
         "blanc": true,
-        "lum": 100,
+        "lum": 70,
         "temp": 100,
-        "duree": 0.35,
+        "duree": 0.3,
         "vite": true
        },
        {
@@ -162,7 +162,7 @@
          0
         ],
         "lum": 5,
-        "duree": 0.53,
+        "duree": 0.35,
         "vite": true
        },
        {
@@ -171,8 +171,8 @@
          0,
          0
         ],
-        "lum": 100,
-        "duree": 0.35,
+        "lum": 70,
+        "duree": 0.3,
         "vite": true
        },
        {
@@ -182,14 +182,14 @@
          0
         ],
         "lum": 5,
-        "duree": 0.53,
+        "duree": 0.35,
         "vite": true
        },
        {
         "blanc": true,
-        "lum": 100,
+        "lum": 70,
         "temp": 100,
-        "duree": 0.35,
+        "duree": 0.3,
         "vite": true
        },
        {
@@ -199,7 +199,7 @@
          0
         ],
         "lum": 5,
-        "duree": 0.53,
+        "duree": 0.35,
         "vite": true
        },
        {
@@ -208,8 +208,8 @@
          0,
          0
         ],
-        "lum": 100,
-        "duree": 0.35,
+        "lum": 70,
+        "duree": 0.3,
         "vite": true
        },
        {
@@ -219,14 +219,14 @@
          0
         ],
         "lum": 5,
-        "duree": 0.53,
+        "duree": 0.35,
         "vite": true
        },
        {
         "blanc": true,
-        "lum": 100,
+        "lum": 70,
         "temp": 100,
-        "duree": 0.35,
+        "duree": 0.3,
         "vite": true
        },
        {
@@ -236,44 +236,7 @@
          0
         ],
         "lum": 5,
-        "duree": 0.53,
-        "vite": true
-       },
-       {
-        "couleur": [
-         255,
-         0,
-         0
-        ],
-        "lum": 100,
         "duree": 0.35,
-        "vite": true
-       },
-       {
-        "couleur": [
-         50,
-         0,
-         0
-        ],
-        "lum": 5,
-        "duree": 0.53,
-        "vite": true
-       },
-       {
-        "blanc": true,
-        "lum": 100,
-        "temp": 100,
-        "duree": 0.35,
-        "vite": true
-       },
-       {
-        "couleur": [
-         50,
-         0,
-         0
-        ],
-        "lum": 5,
-        "duree": 0.6,
         "vite": true
        }
       ]
@@ -303,8 +266,8 @@
          0,
          0
         ],
-        "lum": 100,
-        "duree": 0.35,
+        "lum": 70,
+        "duree": 0.3,
         "vite": true
        },
        {
@@ -314,14 +277,14 @@
          0
         ],
         "lum": 5,
-        "duree": 0.53,
+        "duree": 0.35,
         "vite": true
        },
        {
         "blanc": true,
-        "lum": 100,
+        "lum": 70,
         "temp": 100,
-        "duree": 0.35,
+        "duree": 0.3,
         "vite": true
        },
        {
@@ -331,7 +294,7 @@
          0
         ],
         "lum": 5,
-        "duree": 0.53,
+        "duree": 0.35,
         "vite": true
        },
        {
@@ -340,8 +303,8 @@
          0,
          0
         ],
-        "lum": 100,
-        "duree": 0.35,
+        "lum": 70,
+        "duree": 0.3,
         "vite": true
        },
        {
@@ -351,14 +314,14 @@
          0
         ],
         "lum": 5,
-        "duree": 0.53,
+        "duree": 0.35,
         "vite": true
        },
        {
         "blanc": true,
-        "lum": 100,
+        "lum": 70,
         "temp": 100,
-        "duree": 0.35,
+        "duree": 0.3,
         "vite": true
        },
        {
@@ -368,7 +331,7 @@
          0
         ],
         "lum": 5,
-        "duree": 0.53,
+        "duree": 0.35,
         "vite": true
        },
        {
@@ -377,8 +340,8 @@
          0,
          0
         ],
-        "lum": 100,
-        "duree": 0.35,
+        "lum": 70,
+        "duree": 0.3,
         "vite": true
        },
        {
@@ -388,14 +351,14 @@
          0
         ],
         "lum": 5,
-        "duree": 0.53,
+        "duree": 0.35,
         "vite": true
        },
        {
         "blanc": true,
-        "lum": 100,
+        "lum": 70,
         "temp": 100,
-        "duree": 0.35,
+        "duree": 0.3,
         "vite": true
        },
        {
@@ -405,7 +368,7 @@
          0
         ],
         "lum": 5,
-        "duree": 0.53,
+        "duree": 0.35,
         "vite": true
        },
        {
@@ -414,8 +377,8 @@
          0,
          0
         ],
-        "lum": 100,
-        "duree": 0.35,
+        "lum": 70,
+        "duree": 0.3,
         "vite": true
        },
        {
@@ -425,14 +388,14 @@
          0
         ],
         "lum": 5,
-        "duree": 0.53,
+        "duree": 0.35,
         "vite": true
        },
        {
         "blanc": true,
-        "lum": 100,
+        "lum": 70,
         "temp": 100,
-        "duree": 0.35,
+        "duree": 0.3,
         "vite": true
        },
        {
@@ -442,44 +405,7 @@
          0
         ],
         "lum": 5,
-        "duree": 0.53,
-        "vite": true
-       },
-       {
-        "couleur": [
-         255,
-         0,
-         0
-        ],
-        "lum": 100,
         "duree": 0.35,
-        "vite": true
-       },
-       {
-        "couleur": [
-         50,
-         0,
-         0
-        ],
-        "lum": 5,
-        "duree": 0.53,
-        "vite": true
-       },
-       {
-        "blanc": true,
-        "lum": 100,
-        "temp": 100,
-        "duree": 0.35,
-        "vite": true
-       },
-       {
-        "couleur": [
-         50,
-         0,
-         0
-        ],
-        "lum": 5,
-        "duree": 0.6,
         "vite": true
        }
       ]
@@ -509,8 +435,8 @@
          0,
          0
         ],
-        "lum": 100,
-        "duree": 0.35,
+        "lum": 70,
+        "duree": 0.3,
         "vite": true
        },
        {
@@ -520,14 +446,14 @@
          0
         ],
         "lum": 5,
-        "duree": 0.53,
+        "duree": 0.35,
         "vite": true
        },
        {
         "blanc": true,
-        "lum": 100,
+        "lum": 70,
         "temp": 100,
-        "duree": 0.35,
+        "duree": 0.3,
         "vite": true
        },
        {
@@ -537,7 +463,7 @@
          0
         ],
         "lum": 5,
-        "duree": 0.53,
+        "duree": 0.35,
         "vite": true
        },
        {
@@ -546,8 +472,8 @@
          0,
          0
         ],
-        "lum": 100,
-        "duree": 0.35,
+        "lum": 70,
+        "duree": 0.3,
         "vite": true
        },
        {
@@ -557,14 +483,14 @@
          0
         ],
         "lum": 5,
-        "duree": 0.53,
+        "duree": 0.35,
         "vite": true
        },
        {
         "blanc": true,
-        "lum": 100,
+        "lum": 70,
         "temp": 100,
-        "duree": 0.35,
+        "duree": 0.3,
         "vite": true
        },
        {
@@ -574,7 +500,7 @@
          0
         ],
         "lum": 5,
-        "duree": 0.53,
+        "duree": 0.35,
         "vite": true
        },
        {
@@ -583,8 +509,8 @@
          0,
          0
         ],
-        "lum": 100,
-        "duree": 0.35,
+        "lum": 70,
+        "duree": 0.3,
         "vite": true
        },
        {
@@ -594,14 +520,14 @@
          0
         ],
         "lum": 5,
-        "duree": 0.53,
+        "duree": 0.35,
         "vite": true
        },
        {
         "blanc": true,
-        "lum": 100,
+        "lum": 70,
         "temp": 100,
-        "duree": 0.35,
+        "duree": 0.3,
         "vite": true
        },
        {
@@ -611,7 +537,7 @@
          0
         ],
         "lum": 5,
-        "duree": 0.53,
+        "duree": 0.35,
         "vite": true
        },
        {
@@ -620,8 +546,8 @@
          0,
          0
         ],
-        "lum": 100,
-        "duree": 0.35,
+        "lum": 70,
+        "duree": 0.3,
         "vite": true
        },
        {
@@ -631,14 +557,14 @@
          0
         ],
         "lum": 5,
-        "duree": 0.53,
+        "duree": 0.35,
         "vite": true
        },
        {
         "blanc": true,
-        "lum": 100,
+        "lum": 70,
         "temp": 100,
-        "duree": 0.35,
+        "duree": 0.3,
         "vite": true
        },
        {
@@ -648,44 +574,7 @@
          0
         ],
         "lum": 5,
-        "duree": 0.53,
-        "vite": true
-       },
-       {
-        "couleur": [
-         255,
-         0,
-         0
-        ],
-        "lum": 100,
         "duree": 0.35,
-        "vite": true
-       },
-       {
-        "couleur": [
-         50,
-         0,
-         0
-        ],
-        "lum": 5,
-        "duree": 0.53,
-        "vite": true
-       },
-       {
-        "blanc": true,
-        "lum": 100,
-        "temp": 100,
-        "duree": 0.35,
-        "vite": true
-       },
-       {
-        "couleur": [
-         50,
-         0,
-         0
-        ],
-        "lum": 5,
-        "duree": 0.6,
         "vite": true
        }
       ]
@@ -715,8 +604,8 @@
          0,
          0
         ],
-        "lum": 100,
-        "duree": 0.35,
+        "lum": 70,
+        "duree": 0.3,
         "vite": true
        },
        {
@@ -726,14 +615,14 @@
          0
         ],
         "lum": 5,
-        "duree": 0.53,
+        "duree": 0.35,
         "vite": true
        },
        {
         "blanc": true,
-        "lum": 100,
+        "lum": 70,
         "temp": 100,
-        "duree": 0.35,
+        "duree": 0.3,
         "vite": true
        },
        {
@@ -743,7 +632,7 @@
          0
         ],
         "lum": 5,
-        "duree": 0.53,
+        "duree": 0.35,
         "vite": true
        },
        {
@@ -752,8 +641,8 @@
          0,
          0
         ],
-        "lum": 100,
-        "duree": 0.35,
+        "lum": 70,
+        "duree": 0.3,
         "vite": true
        },
        {
@@ -763,14 +652,14 @@
          0
         ],
         "lum": 5,
-        "duree": 0.53,
+        "duree": 0.35,
         "vite": true
        },
        {
         "blanc": true,
-        "lum": 100,
+        "lum": 70,
         "temp": 100,
-        "duree": 0.35,
+        "duree": 0.3,
         "vite": true
        },
        {
@@ -780,7 +669,7 @@
          0
         ],
         "lum": 5,
-        "duree": 0.53,
+        "duree": 0.35,
         "vite": true
        },
        {
@@ -789,8 +678,8 @@
          0,
          0
         ],
-        "lum": 100,
-        "duree": 0.35,
+        "lum": 70,
+        "duree": 0.3,
         "vite": true
        },
        {
@@ -800,14 +689,14 @@
          0
         ],
         "lum": 5,
-        "duree": 0.53,
+        "duree": 0.35,
         "vite": true
        },
        {
         "blanc": true,
-        "lum": 100,
+        "lum": 70,
         "temp": 100,
-        "duree": 0.35,
+        "duree": 0.3,
         "vite": true
        },
        {
@@ -817,7 +706,7 @@
          0
         ],
         "lum": 5,
-        "duree": 0.53,
+        "duree": 0.35,
         "vite": true
        },
        {
@@ -826,8 +715,8 @@
          0,
          0
         ],
-        "lum": 100,
-        "duree": 0.35,
+        "lum": 70,
+        "duree": 0.3,
         "vite": true
        },
        {
@@ -837,14 +726,14 @@
          0
         ],
         "lum": 5,
-        "duree": 0.53,
+        "duree": 0.35,
         "vite": true
        },
        {
         "blanc": true,
-        "lum": 100,
+        "lum": 70,
         "temp": 100,
-        "duree": 0.35,
+        "duree": 0.3,
         "vite": true
        },
        {
@@ -854,27 +743,7 @@
          0
         ],
         "lum": 5,
-        "duree": 0.53,
-        "vite": true
-       },
-       {
-        "couleur": [
-         255,
-         0,
-         0
-        ],
-        "lum": 100,
         "duree": 0.35,
-        "vite": true
-       },
-       {
-        "couleur": [
-         50,
-         0,
-         0
-        ],
-        "lum": 5,
-        "duree": 0.6,
         "vite": true
        }
       ]
@@ -900,7 +769,7 @@
        },
        {
         "blanc": true,
-        "lum": 100,
+        "lum": 70,
         "temp": 100,
         "duree": 0.3,
         "vite": true
@@ -912,12 +781,97 @@
          0
         ],
         "lum": 5,
-        "duree": 0.9,
+        "duree": 0.54,
         "vite": true
        },
        {
         "blanc": true,
-        "lum": 100,
+        "lum": 70,
+        "temp": 100,
+        "duree": 0.3,
+        "vite": true
+       },
+       {
+        "couleur": [
+         50,
+         0,
+         0
+        ],
+        "lum": 5,
+        "duree": 0.36,
+        "vite": true
+       },
+       {
+        "blanc": true,
+        "lum": 70,
+        "temp": 100,
+        "duree": 0.3,
+        "vite": true
+       },
+       {
+        "couleur": [
+         50,
+         0,
+         0
+        ],
+        "lum": 5,
+        "duree": 0.72,
+        "vite": true
+       },
+       {
+        "blanc": true,
+        "lum": 70,
+        "temp": 100,
+        "duree": 0.3,
+        "vite": true
+       },
+       {
+        "couleur": [
+         50,
+         0,
+         0
+        ],
+        "lum": 5,
+        "duree": 0.35,
+        "vite": true
+       },
+       {
+        "blanc": true,
+        "lum": 70,
+        "temp": 100,
+        "duree": 0.3,
+        "vite": true
+       },
+       {
+        "couleur": [
+         50,
+         0,
+         0
+        ],
+        "lum": 5,
+        "duree": 0.72,
+        "vite": true
+       },
+       {
+        "blanc": true,
+        "lum": 70,
+        "temp": 100,
+        "duree": 0.3,
+        "vite": true
+       },
+       {
+        "couleur": [
+         50,
+         0,
+         0
+        ],
+        "lum": 5,
+        "duree": 0.35,
+        "vite": true
+       },
+       {
+        "blanc": true,
+        "lum": 70,
         "temp": 100,
         "duree": 0.3,
         "vite": true
@@ -934,7 +888,7 @@
        },
        {
         "blanc": true,
-        "lum": 100,
+        "lum": 70,
         "temp": 100,
         "duree": 0.3,
         "vite": true
@@ -946,92 +900,7 @@
          0
         ],
         "lum": 5,
-        "duree": 1.2,
-        "vite": true
-       },
-       {
-        "blanc": true,
-        "lum": 100,
-        "temp": 100,
-        "duree": 0.3,
-        "vite": true
-       },
-       {
-        "couleur": [
-         50,
-         0,
-         0
-        ],
-        "lum": 5,
-        "duree": 0.4,
-        "vite": true
-       },
-       {
-        "blanc": true,
-        "lum": 100,
-        "temp": 100,
-        "duree": 0.3,
-        "vite": true
-       },
-       {
-        "couleur": [
-         50,
-         0,
-         0
-        ],
-        "lum": 5,
-        "duree": 1.2,
-        "vite": true
-       },
-       {
-        "blanc": true,
-        "lum": 100,
-        "temp": 100,
-        "duree": 0.3,
-        "vite": true
-       },
-       {
-        "couleur": [
-         50,
-         0,
-         0
-        ],
-        "lum": 5,
-        "duree": 0.5,
-        "vite": true
-       },
-       {
-        "blanc": true,
-        "lum": 100,
-        "temp": 100,
-        "duree": 0.3,
-        "vite": true
-       },
-       {
-        "couleur": [
-         50,
-         0,
-         0
-        ],
-        "lum": 5,
-        "duree": 1.0,
-        "vite": true
-       },
-       {
-        "blanc": true,
-        "lum": 100,
-        "temp": 100,
-        "duree": 0.3,
-        "vite": true
-       },
-       {
-        "couleur": [
-         50,
-         0,
-         0
-        ],
-        "lum": 5,
-        "duree": 0.6,
+        "duree": 0.36,
         "vite": true
        }
       ]
@@ -1061,8 +930,8 @@
          0,
          0
         ],
-        "lum": 100,
-        "duree": 0.35,
+        "lum": 70,
+        "duree": 0.3,
         "vite": true
        },
        {
@@ -1072,14 +941,14 @@
          0
         ],
         "lum": 5,
-        "duree": 0.53,
+        "duree": 0.35,
         "vite": true
        },
        {
         "blanc": true,
-        "lum": 100,
+        "lum": 70,
         "temp": 100,
-        "duree": 0.35,
+        "duree": 0.3,
         "vite": true
        },
        {
@@ -1089,7 +958,7 @@
          0
         ],
         "lum": 5,
-        "duree": 0.53,
+        "duree": 0.35,
         "vite": true
        },
        {
@@ -1098,8 +967,8 @@
          0,
          0
         ],
-        "lum": 100,
-        "duree": 0.35,
+        "lum": 70,
+        "duree": 0.3,
         "vite": true
        },
        {
@@ -1109,14 +978,14 @@
          0
         ],
         "lum": 5,
-        "duree": 0.53,
+        "duree": 0.35,
         "vite": true
        },
        {
         "blanc": true,
-        "lum": 100,
+        "lum": 70,
         "temp": 100,
-        "duree": 0.35,
+        "duree": 0.3,
         "vite": true
        },
        {
@@ -1126,7 +995,7 @@
          0
         ],
         "lum": 5,
-        "duree": 0.53,
+        "duree": 0.35,
         "vite": true
        },
        {
@@ -1135,8 +1004,8 @@
          0,
          0
         ],
-        "lum": 100,
-        "duree": 0.35,
+        "lum": 70,
+        "duree": 0.3,
         "vite": true
        },
        {
@@ -1146,14 +1015,14 @@
          0
         ],
         "lum": 5,
-        "duree": 0.53,
+        "duree": 0.35,
         "vite": true
        },
        {
         "blanc": true,
-        "lum": 100,
+        "lum": 70,
         "temp": 100,
-        "duree": 0.35,
+        "duree": 0.3,
         "vite": true
        },
        {
@@ -1163,7 +1032,7 @@
          0
         ],
         "lum": 5,
-        "duree": 0.53,
+        "duree": 0.35,
         "vite": true
        },
        {
@@ -1172,8 +1041,8 @@
          0,
          0
         ],
-        "lum": 100,
-        "duree": 0.35,
+        "lum": 70,
+        "duree": 0.3,
         "vite": true
        },
        {
@@ -1183,14 +1052,14 @@
          0
         ],
         "lum": 5,
-        "duree": 0.53,
+        "duree": 0.35,
         "vite": true
        },
        {
         "blanc": true,
-        "lum": 100,
+        "lum": 70,
         "temp": 100,
-        "duree": 0.35,
+        "duree": 0.3,
         "vite": true
        },
        {
@@ -1200,44 +1069,7 @@
          0
         ],
         "lum": 5,
-        "duree": 0.53,
-        "vite": true
-       },
-       {
-        "couleur": [
-         255,
-         0,
-         0
-        ],
-        "lum": 100,
         "duree": 0.35,
-        "vite": true
-       },
-       {
-        "couleur": [
-         50,
-         0,
-         0
-        ],
-        "lum": 5,
-        "duree": 0.53,
-        "vite": true
-       },
-       {
-        "blanc": true,
-        "lum": 100,
-        "temp": 100,
-        "duree": 0.35,
-        "vite": true
-       },
-       {
-        "couleur": [
-         50,
-         0,
-         0
-        ],
-        "lum": 5,
-        "duree": 0.6,
         "vite": true
        }
       ]
@@ -1255,9 +1087,11 @@
    "voix_delai": 12,
    "dodo_apres": true,
    "volumes": {
-    "horreur": 0.6
+    "attaque": 0.6,
+    "horreur": 0.4
    },
-   "attenuation": 0.1
+   "attenuation": 0.1,
+   "volume_fichier": 0.6
   },
   {
    "id": "cupidon",
@@ -1433,7 +1267,7 @@
      150,
      255
     ],
-    "lum": 65,
+    "lum": 55,
     "couleurs": [
      [
       230,
@@ -1454,7 +1288,7 @@
        100,
        180
       ],
-      "lum": 65
+      "lum": 55
      },
      "tv_d": {
       "mode": "static",
@@ -1463,7 +1297,7 @@
        100,
        180
       ],
-      "lum": 65
+      "lum": 55
      },
      "tv_g": {
       "mode": "static",
@@ -1472,7 +1306,7 @@
        40,
        255
       ],
-      "lum": 65
+      "lum": 55
      },
      "canape_d": {
       "mode": "static",
@@ -1481,7 +1315,7 @@
        40,
        255
       ],
-      "lum": 65
+      "lum": 55
      }
     }
    },
@@ -1781,7 +1615,7 @@
      230,
      230
     ],
-    "lum": 70,
+    "lum": 50,
     "couleurs": [
      [
       255,
@@ -1816,49 +1650,21 @@
    "desc": "Une potion pour sauver, une potion pour tuer.",
    "lsc": "vert 75 %",
    "lumiere": {
-    "mode": "ambiance",
-    "couleur": [
-     20,
-     255,
-     40
-    ],
-    "lum": 70,
+    "mode": "static",
     "couleurs": [
      [
-      20,
-      255,
-      40
+      90,
+      0,
+      150
      ],
      [
-      120,
-      0,
-      200
-     ],
-     [
-      0,
-      180,
-      120
+      15,
+      110,
+      30
      ]
     ],
+    "lum": 25,
     "par_position": {
-     "canape_g": {
-      "mode": "static",
-      "couleur": [
-       160,
-       0,
-       255
-      ],
-      "lum": 45
-     },
-     "tv_g": {
-      "mode": "static",
-      "couleur": [
-       20,
-       200,
-       40
-      ],
-      "lum": 45
-     },
      "cuisine": {
       "mode": "static",
       "couleur": [
@@ -1866,68 +1672,32 @@
        80,
        30
       ],
-      "lum": 15
-     },
-     "autres": {
-      "mode": "static",
-      "couleur": [
-       0,
-       60,
-       10
-      ],
-      "lum": 8
-     },
-     "tv_d": {
-      "mode": "ambiance",
-      "couleurs": [
-       [
-        60,
-        0,
-        90
-       ],
-       [
-        160,
-        0,
-        255
-       ]
-      ],
-      "lum": 60,
-      "role": "glisse",
-      "derive": 5
+      "lum": 15,
+      "ruban_lum": 45
      }
     },
     "reactif": {
-     "lampes": [
-      "canape_g",
-      "tv_g"
-     ],
-     "eclat": {
-      "couleur": [
-       140,
-       255,
-       120
-      ],
-      "lum": 100
-     },
-     "ecart": 1.0,
-     "eclats": {
-      "canape_g": {
+     "tour": true,
+     "ecart": 0.8,
+     "duree": 0.5,
+     "eclat": [
+      {
        "couleur": [
-        210,
-        130,
+        190,
+        110,
         255
        ],
-       "lum": 100
+       "lum": 80
       },
-      "tv_g": {
+      {
        "couleur": [
-        140,
+        120,
         255,
-        120
+        110
        ],
-       "lum": 100
+       "lum": 80
       }
-     }
+     ]
     }
    },
    "sons": [
@@ -1957,14 +1727,14 @@
      0,
      120
     ],
-    "lum": 15,
+    "lum": 10,
     "eclat": {
      "couleur": [
       0,
       230,
       200
      ],
-     "lum": 100
+     "lum": 75
     },
     "pas": 0.3,
     "duree_eclat": 0.35,
@@ -1985,7 +1755,8 @@
       ],
       "lum": 100,
       "role": "glisse",
-      "derive": 3
+      "derive": 3,
+      "ruban_lum": 70
      }
     }
    },
@@ -2095,41 +1866,6 @@
    }
   },
   {
-   "id": "ancien",
-   "nom": "L'Ancien",
-   "emoji": "👴",
-   "couleur": "#c9a227",
-   "camp": "village",
-   "quand": "evenement",
-   "ordre": 110,
-   "desc": "Survit à la première attaque des loups.",
-   "lsc": "blanc chaud 90 %",
-   "lumiere": {
-    "mode": "white",
-    "lum": 90,
-    "temp": 20,
-    "intro": [
-     {
-      "couleur": [
-       255,
-       200,
-       0
-      ],
-      "lum": 100,
-      "duree": 0.6
-     }
-    ]
-   },
-   "sons": [
-    "glas",
-    "choeur"
-   ],
-   "fichier": "sounds/ancien.mp3",
-   "voix": {
-    "reveil": "L'Ancien a survécu à l'attaque ! Sa vieille peau est plus coriace que les crocs des loups."
-   }
-  },
-  {
    "id": "chasseur",
    "nom": "Le Chasseur",
    "emoji": "🏹",
@@ -2196,11 +1932,11 @@
      140,
      160
     ],
-    "lum": 60,
+    "lum": 45,
     "intro": [
      {
       "blanc": true,
-      "lum": 100,
+      "lum": 80,
       "duree": 0.15
      },
      {
@@ -2247,7 +1983,7 @@
      240,
      200
     ],
-    "lum": 90,
+    "lum": 65,
     "couleurs": [
      [
       255,
@@ -2543,8 +2279,10 @@
        ],
        "lum": 40,
        "role": "respire",
-       "respiration": 8
-      }
+       "respiration": 8,
+       "ruban_lum": 60
+      },
+      "ruban_lum": 60
      }
     }
    },
@@ -2820,14 +2558,14 @@
      },
      {
       "blanc": true,
-      "lum": 100,
+      "lum": 80,
       "temp": 40
      }
     ],
     "par_position": {
      "cuisine": {
       "mode": "white",
-      "lum": 100,
+      "lum": 80,
       "temp": 40,
       "intro": [
        {
@@ -2857,11 +2595,12 @@
         "lum": 100,
         "duree": 3.5
        }
-      ]
+      ],
+      "ruban_lum": 80
      },
      "canape_g": {
       "mode": "white",
-      "lum": 100,
+      "lum": 80,
       "temp": 40,
       "intro": [
        {
@@ -2888,14 +2627,14 @@
          180,
          70
         ],
-        "lum": 85,
+        "lum": 70,
         "duree": 3.5
        }
       ]
      },
      "tv_g": {
       "mode": "white",
-      "lum": 100,
+      "lum": 80,
       "temp": 40,
       "intro": [
        {
@@ -2922,14 +2661,14 @@
          180,
          70
         ],
-        "lum": 85,
+        "lum": 70,
         "duree": 2.8
        }
       ]
      },
      "tv_d": {
       "mode": "white",
-      "lum": 100,
+      "lum": 80,
       "temp": 40,
       "intro": [
        {
@@ -2956,14 +2695,14 @@
          180,
          70
         ],
-        "lum": 85,
+        "lum": 70,
         "duree": 2.1
        }
       ]
      },
      "canape_d": {
       "mode": "white",
-      "lum": 100,
+      "lum": 80,
       "temp": 40,
       "intro": [
        {
@@ -2990,7 +2729,7 @@
          180,
          70
         ],
-        "lum": 85,
+        "lum": 70,
         "duree": 1.4000000000000004
        }
       ]
@@ -3105,8 +2844,9 @@
    "couleur": "#b8892d",
    "lumiere": {
     "mode": "white",
-    "lum": 85,
-    "temp": 30
+    "lum": 45,
+    "temp": 30,
+    "ruban_lum": 50
    },
    "sons": [
     "medieval",
@@ -3164,7 +2904,10 @@
    "voix": {
     "reveil": "L'heure du jugement a sonné. Au signal, chacun désigne celui qu'il soupçonne. Trois… deux… un… votez !"
    },
-   "voix_delai": 20
+   "voix_delai": 20,
+   "couper_apres_voix": [
+    "horloge"
+   ]
   },
   {
    "id": "bucher",
@@ -3305,7 +3048,7 @@
       255
      ]
     ],
-    "lum": 100,
+    "lum": 80,
     "periode": 0.8,
     "decalage": 1
    },
@@ -3419,7 +3162,7 @@
      "eteint"
     ],
     "lum": 100,
-    "periode": 0.5
+    "periode": 1.5
    },
    "sons": [
     "cri",

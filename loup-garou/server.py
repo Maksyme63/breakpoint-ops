@@ -475,7 +475,8 @@ class Pilote(threading.Thread):
         # page /mapping ouverte : toutes les lumières baissent pour mieux voir les projections
         facteur = INTENSITE_AVEC_MAPPING if time.time() - ETAT.get("mapping_vu", 0) < 5 else 1.0
         if self.position == "cuisine" and getattr(self, "ruban_max", False):
-            return max(1, 100 * facteur)  # le ruban en hauteur toujours au plus fort, pour bien le voir
+            # le ruban en hauteur au plus fort pour bien le voir (ou à « ruban_lum » si la scène le demande)
+            return max(1, float(getattr(self, "ruban_lum", 100)) * facteur)
         return max(1, min(100, valeur * ETAT["luminosite"] / 100.0 * facteur))
 
     def appliquer(self, etape):
@@ -534,6 +535,7 @@ class Pilote(threading.Thread):
     def executer(self, prog):
         spec = prog.spec
         self.ruban_max = spec.get("mode", "static") not in ("battement", "pulse", "eclair", "off")
+        self.ruban_lum = spec.get("ruban_lum", 100)
         pas = float(CONFIG["intervalle_effets"])
 
         # Séquence d'intro (flashs, noir…) jouée en même temps sur toutes les ampoules
@@ -894,7 +896,11 @@ def pic():
         # au rythme de la musique : la lueur passe à la lampe suivante autour de la table
         lampes = sorted((p for p in PILOTES if p.position in LAMPES), key=lambda p: LAMPES.index(p.position)) or PILOTES
         ETAT["aiguille"] = (ETAT.get("aiguille", -1) + 1) % len(lampes)
-        motif = [dict(reactif.get("eclat", {"couleur": [255, 200, 90], "lum": 100}), duree=float(reactif.get("duree", 0.35)))]
+        eclat = reactif.get("eclat", {"couleur": [255, 200, 90], "lum": 100})
+        if isinstance(eclat, list):  # plusieurs couleurs : elles se suivent à chaque tour d'aiguille
+            ETAT["tour_couleur"] = ETAT.get("tour_couleur", -1) + 1
+            eclat = eclat[ETAT["tour_couleur"] % len(eclat)]
+        motif = [dict(eclat, duree=float(reactif.get("duree", 0.35)))]
         lampes[ETAT["aiguille"]].jouer(Programme({"mode": "eclair", "motif": motif, "retour": spec, "proba": 1.0,
                                                   "sans_delai": True}, time.time(), 0))
         return

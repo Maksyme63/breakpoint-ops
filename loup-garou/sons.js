@@ -967,7 +967,18 @@
       setTimeout(fin, 30000);
     });
   }
-  const signal = (nom) => { try { config[nom] && config[nom](); } catch (e) {} };
+  const signal = (nom) => {
+    if (nom === "surDebutVoix") voixLancee = true;
+    if (nom === "surFinVoix" && voixLancee) arreterApresVoix();  // seulement si le narrateur a vraiment parlé
+    try { config[nom] && config[nom](); } catch (e) {}
+  };
+  // sons de la scène à couper quand le narrateur a fini de parler (ex. le tic-tac du vote)
+  let aCouperApresVoix = [], voixLancee = false;
+  function arreterApresVoix() {
+    aCouperApresVoix.forEach((c) => { try { c.stop(); } catch (e) {} });
+    enCours = enCours.filter((c) => aCouperApresVoix.indexOf(c) < 0);
+    aCouperApresVoix = [];
+  }
   async function narrer(liste, delai = 0) {
     arreterVoix();
     const jeton = jetonVoix;
@@ -1057,7 +1068,12 @@
       (scene.sons_avec_fichier || []).forEach((nom) => { const c = couche(nom, sortie, scene.volumes); if (c) enCours.push(c); });
     } else {
       const sortie = ctx.createGain(); sortie.connect(busAmbiance || maitre); busScene = sortie;
-      (scene.sons || []).forEach((nom) => { const c = couche(nom, sortie, scene.volumes); if (c) enCours.push(c); });
+      aCouperApresVoix = []; voixLancee = false;
+      (scene.sons || []).forEach((nom) => {
+        const c = couche(nom, sortie, scene.volumes); if (!c) return;
+        enCours.push(c);
+        if ((scene.couper_apres_voix || []).includes(nom)) aCouperApresVoix.push(c);
+      });
       if (scene.lumiere && scene.lumiere.reactif) ecouterPics(sortie, scene.lumiere.reactif);
     }
     if (config.narrateur) {

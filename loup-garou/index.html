@@ -247,9 +247,10 @@
     section("Nuit", [phase("nuit"), ...sel(["nuit1", "nuit"])].filter(Boolean), "dans l'ordre d'appel", true);
     // Jour : réveil, élection du maire (1er jour), débat lancé à la main, vote, bûcher, puis le montreur d'ours en dernier
     const jourRoles = sel(["jour"]), ours = jourRoles.filter((r) => r.id === "montreur_ours");
+    const succession = sel(["evenement"]).filter((r) => r.id === "succession");  // juste après l'élection du maire
     section("Jour", [phase("matin"), phase("matin_sauve"), phase("matin_2"), phase("matin_3"),
-      ...jourRoles.filter((r) => r.id !== "montreur_ours"), ...["debat", "vote", "bucher"].map(phase), ...ours].filter(Boolean));
-    section("Pouvoirs pendant la partie", sel(["evenement"]));
+      ...jourRoles.filter((r) => r.id !== "montreur_ours"), ...succession, ...["debat", "vote", "bucher"].map(phase), ...ours].filter(Boolean));
+    section("Pouvoirs pendant la partie", sel(["evenement"]).filter((r) => r.id !== "succession"));
     section("Ambiances", parGroupe("Ambiances"));
     section("Fin de partie", parGroupe("Fin de partie").filter((s) => !s.roles || s.roles.some((r) => choisis.has(r))));
     section("Contrôle", parGroupe("Contrôle"));
