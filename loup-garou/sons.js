@@ -1022,7 +1022,16 @@
     if (audioFichier) {
       const a = audioFichier; audioFichier = null;
       if (rapide) { a.pause(); return; }
-      const fade = setInterval(() => { a.volume = Math.max(0, a.volume - 0.08); if (a.volume <= 0) { a.pause(); clearInterval(fade); } }, 100);
+      // Fondu par la table de mixage : sur iPhone, le volume d'un <audio> ne peut pas être changé
+      // (il reste à 1), l'ancien fondu ne finissait donc jamais et la musique continuait.
+      if (a.gainFondu && ctx) {
+        const g = a.gainFondu.gain, t = ctx.currentTime;
+        g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(0.0001, t + 1.2);
+      } else {
+        const fade = setInterval(() => { a.volume = Math.max(0, a.volume - 0.08); if (a.volume <= 0) { a.pause(); clearInterval(fade); } }, 100);
+        setTimeout(() => clearInterval(fade), 1500);
+      }
+      setTimeout(() => { a.pause(); }, 1300);  // arrêt garanti, même si le fondu n'a pas pu se faire
     }
   }
 
@@ -1039,7 +1048,7 @@
       // volume propre au fichier de la scène (ex. musique d'accueil plus basse que le feu)
       const vf = ctx.createGain(); vf.gain.value = scene.volume_fichier ?? 1; vf.connect(sortie);
       try {
-        niveleur(ctx.createMediaElementSource(a), vf); a.route = true;
+        niveleur(ctx.createMediaElementSource(a), vf); a.route = true; a.gainFondu = vf;
         if (scene.lumiere && scene.lumiere.reactif) ecouterPics(vf, scene.lumiere.reactif);  // la lumière suit la musique
       }
       catch (e) { a.volume = Math.min(1, maitre.gain.value * niveaux.ambiance); }
