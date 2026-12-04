@@ -237,7 +237,7 @@ function trouver(nom) {
 }
 function videoZone(s, zone) {
   var th = THEMES[s.id] || "defaut";
-  if (th === "noir") return null;
+  if (th === "noir" || s.id === "lumiere") return null;  // « Lumière normale » : rien de projeté, tout reste noir
   var noms = [s.id, VIDEO_BOUTON[s.id], th], i, u;
   for (i = 0; i < noms.length; i++) if (noms[i] && (u = trouver(noms[i] + "_" + zone))) return u;
   if (zone === "plafond") for (i = 0; i < noms.length; i++) if (noms[i] && (u = trouver(noms[i] + "_2"))) return u;
