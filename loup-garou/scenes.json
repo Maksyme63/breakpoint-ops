@@ -2527,7 +2527,7 @@
     "intro": [
      {
       "blanc": true,
-      "lum": 40,
+      "lum": 15,
       "duree": 0.15
      },
      {
@@ -2536,7 +2536,7 @@
      },
      {
       "blanc": true,
-      "lum": 40,
+      "lum": 15,
       "duree": 0.15
      },
      {
@@ -2561,8 +2561,8 @@
       "nombre": 1,
       "spec": {
        "mode": "white",
-       "lum": 100,
-       "temp": 60,
+       "lum": 40,
+       "temp": 30,
        "pleine_puissance": true
       }
      },
@@ -3052,7 +3052,7 @@
     "intro": [
      {
       "blanc": true,
-      "lum": 40,
+      "lum": 15,
       "duree": 0.15
      },
      {
@@ -3061,7 +3061,7 @@
      },
      {
       "blanc": true,
-      "lum": 40,
+      "lum": 15,
       "duree": 0.15
      },
      {
@@ -3086,8 +3086,8 @@
       "nombre": 2,
       "spec": {
        "mode": "white",
-       "lum": 100,
-       "temp": 60,
+       "lum": 40,
+       "temp": 30,
        "pleine_puissance": true
       }
      },
@@ -3139,7 +3139,7 @@
     "intro": [
      {
       "blanc": true,
-      "lum": 40,
+      "lum": 15,
       "duree": 0.15
      },
      {
@@ -3148,7 +3148,7 @@
      },
      {
       "blanc": true,
-      "lum": 40,
+      "lum": 15,
       "duree": 0.15
      },
      {
@@ -3173,8 +3173,8 @@
       "nombre": 3,
       "spec": {
        "mode": "white",
-       "lum": 100,
-       "temp": 60,
+       "lum": 40,
+       "temp": 30,
        "pleine_puissance": true
       }
      },
