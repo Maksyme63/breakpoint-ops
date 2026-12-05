@@ -2236,26 +2236,248 @@
     ],
     "lum": 30,
     "ruban_lum": 35,
-    "intro": [
-     {
-      "couleur": [
-       20,
-       30,
-       140
-      ],
-      "lum": 8,
-      "duree": 3.0
-     },
-     {
+    "par_position": {
+     "canape_g": {
+      "mode": "static",
       "couleur": [
        255,
-       110,
-       30
+       170,
+       70
       ],
-      "lum": 20,
-      "duree": 3.0
+      "lum": 30,
+      "delai": 1.0,
+      "intro": [
+       {
+        "couleur": [
+         120,
+         0,
+         0
+        ],
+        "lum": 8,
+        "duree": 1.0
+       },
+       {
+        "couleur": [
+         255,
+         60,
+         10
+        ],
+        "lum": 18,
+        "duree": 1.2
+       },
+       {
+        "couleur": [
+         255,
+         130,
+         30
+        ],
+        "lum": 26,
+        "duree": 4.8
+       },
+       {
+        "couleur": [
+         255,
+         200,
+         110
+        ],
+        "lum": 40,
+        "duree": 1.2
+       }
+      ]
+     },
+     "tv_g": {
+      "mode": "static",
+      "couleur": [
+       255,
+       170,
+       70
+      ],
+      "lum": 30,
+      "delai": 1.9,
+      "intro": [
+       {
+        "couleur": [
+         120,
+         0,
+         0
+        ],
+        "lum": 8,
+        "duree": 1.0
+       },
+       {
+        "couleur": [
+         255,
+         60,
+         10
+        ],
+        "lum": 18,
+        "duree": 1.2
+       },
+       {
+        "couleur": [
+         255,
+         130,
+         30
+        ],
+        "lum": 26,
+        "duree": 3.9
+       },
+       {
+        "couleur": [
+         255,
+         200,
+         110
+        ],
+        "lum": 40,
+        "duree": 1.2
+       }
+      ]
+     },
+     "tv_d": {
+      "mode": "static",
+      "couleur": [
+       255,
+       170,
+       70
+      ],
+      "lum": 30,
+      "delai": 2.8,
+      "intro": [
+       {
+        "couleur": [
+         120,
+         0,
+         0
+        ],
+        "lum": 8,
+        "duree": 1.0
+       },
+       {
+        "couleur": [
+         255,
+         60,
+         10
+        ],
+        "lum": 18,
+        "duree": 1.2
+       },
+       {
+        "couleur": [
+         255,
+         130,
+         30
+        ],
+        "lum": 26,
+        "duree": 3.0
+       },
+       {
+        "couleur": [
+         255,
+         200,
+         110
+        ],
+        "lum": 40,
+        "duree": 1.2
+       }
+      ]
+     },
+     "canape_d": {
+      "mode": "static",
+      "couleur": [
+       255,
+       170,
+       70
+      ],
+      "lum": 30,
+      "delai": 3.7,
+      "intro": [
+       {
+        "couleur": [
+         120,
+         0,
+         0
+        ],
+        "lum": 8,
+        "duree": 1.0
+       },
+       {
+        "couleur": [
+         255,
+         60,
+         10
+        ],
+        "lum": 18,
+        "duree": 1.2
+       },
+       {
+        "couleur": [
+         255,
+         130,
+         30
+        ],
+        "lum": 26,
+        "duree": 2.1
+       },
+       {
+        "couleur": [
+         255,
+         200,
+         110
+        ],
+        "lum": 40,
+        "duree": 1.2
+       }
+      ]
+     },
+     "cuisine": {
+      "mode": "static",
+      "couleur": [
+       255,
+       170,
+       70
+      ],
+      "lum": 30,
+      "ruban_lum": 35,
+      "intro": [
+       {
+        "couleur": [
+         150,
+         0,
+         0
+        ],
+        "lum": 30,
+        "duree": 1.5
+       },
+       {
+        "couleur": [
+         255,
+         70,
+         0
+        ],
+        "lum": 30,
+        "duree": 2.5
+       },
+       {
+        "couleur": [
+         255,
+         120,
+         20
+        ],
+        "lum": 30,
+        "duree": 4.6
+       },
+       {
+        "couleur": [
+         255,
+         200,
+         110
+        ],
+        "lum": 30,
+        "duree": 1.2
+       }
+      ]
      }
-    ]
+    }
    },
    "sons": [
     "coq",
