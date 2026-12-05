@@ -876,7 +876,7 @@
      180,
      30
     ],
-    "lum": 60,
+    "lum": 30,
     "couleurs": [
      [
       40,
@@ -893,7 +893,8 @@
       120,
       40
      ]
-    ]
+    ],
+    "ruban_lum": 30
    },
    "sons": [
     "oiseaux",
@@ -2317,9 +2318,8 @@
       "nombre": 1,
       "spec": {
        "mode": "white",
-       "lum": 40,
-       "temp": 30,
-       "pleine_puissance": true
+       "lum": 25,
+       "temp": 30
       }
      },
      "cuisine": {
@@ -2845,9 +2845,8 @@
       "nombre": 2,
       "spec": {
        "mode": "white",
-       "lum": 40,
-       "temp": 30,
-       "pleine_puissance": true
+       "lum": 25,
+       "temp": 30
       }
      },
      "cuisine": {
@@ -2932,9 +2931,8 @@
       "nombre": 3,
       "spec": {
        "mode": "white",
-       "lum": 40,
-       "temp": 30,
-       "pleine_puissance": true
+       "lum": 25,
+       "temp": 30
       }
      },
      "cuisine": {
