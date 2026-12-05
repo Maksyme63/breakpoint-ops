@@ -2373,9 +2373,9 @@
    "couleur": "#b8892d",
    "lumiere": {
     "mode": "white",
-    "lum": 30,
+    "lum": 22,
     "temp": 30,
-    "ruban_lum": 35,
+    "ruban_lum": 28,
     "par_position": {
      "cuisine": {
       "mode": "static",
@@ -2384,8 +2384,8 @@
        110,
        20
       ],
-      "lum": 35,
-      "ruban_lum": 35
+      "lum": 28,
+      "ruban_lum": 28
      }
     }
    },
