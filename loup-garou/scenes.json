@@ -2283,18 +2283,26 @@
     "lum": 35,
     "intro": [
      {
-      "blanc": true,
       "lum": 15,
-      "duree": 0.15
+      "duree": 0.15,
+      "couleur": [
+       255,
+       30,
+       30
+      ]
      },
      {
       "eteint": true,
       "duree": 0.15
      },
      {
-      "blanc": true,
       "lum": 15,
-      "duree": 0.15
+      "duree": 0.15,
+      "couleur": [
+       255,
+       30,
+       30
+      ]
      },
      {
       "eteint": true,
@@ -2317,9 +2325,13 @@
      "au_hasard": {
       "nombre": 1,
       "spec": {
-       "mode": "white",
-       "lum": 25,
-       "temp": 30
+       "mode": "static",
+       "couleur": [
+        200,
+        0,
+        0
+       ],
+       "lum": 35
       }
      },
      "cuisine": {
@@ -2810,18 +2822,26 @@
     "lum": 35,
     "intro": [
      {
-      "blanc": true,
       "lum": 15,
-      "duree": 0.15
+      "duree": 0.15,
+      "couleur": [
+       255,
+       30,
+       30
+      ]
      },
      {
       "eteint": true,
       "duree": 0.15
      },
      {
-      "blanc": true,
       "lum": 15,
-      "duree": 0.15
+      "duree": 0.15,
+      "couleur": [
+       255,
+       30,
+       30
+      ]
      },
      {
       "eteint": true,
@@ -2844,9 +2864,13 @@
      "au_hasard": {
       "nombre": 2,
       "spec": {
-       "mode": "white",
-       "lum": 25,
-       "temp": 30
+       "mode": "static",
+       "couleur": [
+        200,
+        0,
+        0
+       ],
+       "lum": 35
       }
      },
      "cuisine": {
@@ -2896,18 +2920,26 @@
     "lum": 35,
     "intro": [
      {
-      "blanc": true,
       "lum": 15,
-      "duree": 0.15
+      "duree": 0.15,
+      "couleur": [
+       255,
+       30,
+       30
+      ]
      },
      {
       "eteint": true,
       "duree": 0.15
      },
      {
-      "blanc": true,
       "lum": 15,
-      "duree": 0.15
+      "duree": 0.15,
+      "couleur": [
+       255,
+       30,
+       30
+      ]
      },
      {
       "eteint": true,
@@ -2930,9 +2962,13 @@
      "au_hasard": {
       "nombre": 3,
       "spec": {
-       "mode": "white",
-       "lum": 25,
-       "temp": 30
+       "mode": "static",
+       "couleur": [
+        200,
+        0,
+        0
+       ],
+       "lum": 35
       }
      },
      "cuisine": {
