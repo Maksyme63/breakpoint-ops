@@ -2337,11 +2337,12 @@
      "cuisine": {
       "mode": "static",
       "couleur": [
-       80,
+       200,
        0,
        0
       ],
-      "lum": 8
+      "lum": 8,
+      "ruban_lum": 130
      },
      "autres": {
       "mode": "static",
@@ -2876,11 +2877,12 @@
      "cuisine": {
       "mode": "static",
       "couleur": [
-       80,
+       200,
        0,
        0
       ],
-      "lum": 8
+      "lum": 8,
+      "ruban_lum": 130
      },
      "autres": {
       "mode": "static",
@@ -2974,11 +2976,12 @@
      "cuisine": {
       "mode": "static",
       "couleur": [
-       80,
+       200,
        0,
        0
       ],
-      "lum": 8
+      "lum": 8,
+      "ruban_lum": 130
      },
      "autres": {
       "mode": "static",
