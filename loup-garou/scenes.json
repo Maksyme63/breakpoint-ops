@@ -2250,35 +2250,6 @@
     "role": "glisse",
     "vitesse": 20,
     "ruban_lum": 35,
-    "intro": [
-     {
-      "couleur": [
-       180,
-       40,
-       0
-      ],
-      "lum": 10,
-      "duree": 3.0
-     },
-     {
-      "couleur": [
-       255,
-       100,
-       20
-      ],
-      "lum": 20,
-      "duree": 3.0
-     },
-     {
-      "couleur": [
-       255,
-       160,
-       60
-      ],
-      "lum": 30,
-      "duree": 1.5
-     }
-    ],
     "par_position": {
      "cuisine": {
       "mode": "ambiance",
@@ -2313,6 +2284,59 @@
         "lum": 3,
         "duree": 0.6
        },
+       {
+        "couleur": [
+         180,
+         40,
+         0
+        ],
+        "lum": 10,
+        "duree": 3.0
+       },
+       {
+        "couleur": [
+         255,
+         100,
+         20
+        ],
+        "lum": 20,
+        "duree": 3.0
+       },
+       {
+        "couleur": [
+         255,
+         160,
+         60
+        ],
+        "lum": 30,
+        "duree": 1.5
+       }
+      ]
+     },
+     "autres": {
+      "mode": "ambiance",
+      "couleurs": [
+       [
+        255,
+        150,
+        50
+       ],
+       [
+        255,
+        185,
+        90
+       ],
+       [
+        255,
+        120,
+        40
+       ]
+      ],
+      "lum": 30,
+      "role": "glisse",
+      "vitesse": 20,
+      "ruban_lum": 35,
+      "intro": [
        {
         "couleur": [
          180,
