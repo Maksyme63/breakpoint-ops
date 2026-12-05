@@ -617,6 +617,21 @@
     return arretAvecFondu(b.gain, bourdon, [() => { actif = false; clearTimeout(timer); }], 2);
   };
 
+  /** Le jour se lève : le coq chante 3 fois (à 1,2 s, 4,2 s et 7,2 s, en même temps que les lumières
+   *  qui montent d'un cran), puis les oiseaux se réveillent. */
+  SONS.lever = (sortie) => {
+    const g = ctx.createGain(); g.gain.value = 1; g.connect(sortie);
+    const minuteurs = []; let oiseaux = null;
+    [[1.2, 0.6], [4.2, 0.8], [7.2, 1.0]].forEach(([t, v]) => {
+      if (!enregistrementA("coq", g, t, v)) {  // sans enregistrement : coq synthétisé
+        const gv = ctx.createGain(); gv.gain.value = v; gv.connect(g);
+        minuteurs.push(setTimeout(() => SONS.coq(gv), t * 1000 - 300));
+      }
+    });
+    minuteurs.push(setTimeout(() => { oiseaux = couche("oiseaux", g); }, 8200));
+    return arretAvecFondu(g, [], [() => { minuteurs.forEach(clearTimeout); if (oiseaux) try { oiseaux.stop(); } catch (e) {} }], 1.5);
+  };
+
   /** Attaque des loups : uniquement de vrais enregistrements (dossier sounds/lib), aux bons instants. */
   SONS.attaque = (sortie) => {
     const g = ctx.createGain(); g.gain.value = 1; g.connect(sortie);

@@ -2228,262 +2228,125 @@
    "couleur": "#f2a516",
    "grand": true,
    "lumiere": {
-    "mode": "static",
-    "couleur": [
-     255,
-     170,
-     70
+    "mode": "ambiance",
+    "couleurs": [
+     [
+      255,
+      150,
+      50
+     ],
+     [
+      255,
+      185,
+      90
+     ],
+     [
+      255,
+      120,
+      40
+     ]
     ],
     "lum": 30,
+    "role": "glisse",
+    "vitesse": 20,
     "ruban_lum": 35,
+    "intro": [
+     {
+      "couleur": [
+       180,
+       40,
+       0
+      ],
+      "lum": 10,
+      "duree": 3.0
+     },
+     {
+      "couleur": [
+       255,
+       100,
+       20
+      ],
+      "lum": 20,
+      "duree": 3.0
+     },
+     {
+      "couleur": [
+       255,
+       160,
+       60
+      ],
+      "lum": 30,
+      "duree": 1.5
+     }
+    ],
     "par_position": {
-     "canape_g": {
-      "mode": "static",
-      "couleur": [
-       255,
-       170,
-       70
+     "cuisine": {
+      "mode": "ambiance",
+      "couleurs": [
+       [
+        255,
+        150,
+        50
+       ],
+       [
+        255,
+        185,
+        90
+       ],
+       [
+        255,
+        120,
+        40
+       ]
       ],
       "lum": 30,
-      "delai": 1.0,
+      "role": "glisse",
+      "vitesse": 20,
+      "ruban_lum": 35,
       "intro": [
        {
         "couleur": [
-         120,
-         0,
+         40,
+         8,
          0
         ],
-        "lum": 8,
-        "duree": 1.0
+        "lum": 3,
+        "duree": 0.6
        },
        {
         "couleur": [
-         255,
-         60,
-         10
-        ],
-        "lum": 18,
-        "duree": 1.2
-       },
-       {
-        "couleur": [
-         255,
-         130,
-         30
-        ],
-        "lum": 26,
-        "duree": 4.8
-       },
-       {
-        "couleur": [
-         255,
-         200,
-         110
-        ],
-        "lum": 40,
-        "duree": 1.2
-       }
-      ]
-     },
-     "tv_g": {
-      "mode": "static",
-      "couleur": [
-       255,
-       170,
-       70
-      ],
-      "lum": 30,
-      "delai": 1.9,
-      "intro": [
-       {
-        "couleur": [
-         120,
-         0,
+         180,
+         40,
          0
         ],
-        "lum": 8,
-        "duree": 1.0
-       },
-       {
-        "couleur": [
-         255,
-         60,
-         10
-        ],
-        "lum": 18,
-        "duree": 1.2
-       },
-       {
-        "couleur": [
-         255,
-         130,
-         30
-        ],
-        "lum": 26,
-        "duree": 3.9
-       },
-       {
-        "couleur": [
-         255,
-         200,
-         110
-        ],
-        "lum": 40,
-        "duree": 1.2
-       }
-      ]
-     },
-     "tv_d": {
-      "mode": "static",
-      "couleur": [
-       255,
-       170,
-       70
-      ],
-      "lum": 30,
-      "delai": 2.8,
-      "intro": [
-       {
-        "couleur": [
-         120,
-         0,
-         0
-        ],
-        "lum": 8,
-        "duree": 1.0
-       },
-       {
-        "couleur": [
-         255,
-         60,
-         10
-        ],
-        "lum": 18,
-        "duree": 1.2
-       },
-       {
-        "couleur": [
-         255,
-         130,
-         30
-        ],
-        "lum": 26,
+        "lum": 10,
         "duree": 3.0
        },
        {
         "couleur": [
          255,
-         200,
-         110
+         100,
+         20
         ],
-        "lum": 40,
-        "duree": 1.2
-       }
-      ]
-     },
-     "canape_d": {
-      "mode": "static",
-      "couleur": [
-       255,
-       170,
-       70
-      ],
-      "lum": 30,
-      "delai": 3.7,
-      "intro": [
-       {
-        "couleur": [
-         120,
-         0,
-         0
-        ],
-        "lum": 8,
-        "duree": 1.0
+        "lum": 20,
+        "duree": 3.0
        },
        {
         "couleur": [
          255,
-         60,
-         10
-        ],
-        "lum": 18,
-        "duree": 1.2
-       },
-       {
-        "couleur": [
-         255,
-         130,
-         30
-        ],
-        "lum": 26,
-        "duree": 2.1
-       },
-       {
-        "couleur": [
-         255,
-         200,
-         110
-        ],
-        "lum": 40,
-        "duree": 1.2
-       }
-      ]
-     },
-     "cuisine": {
-      "mode": "static",
-      "couleur": [
-       255,
-       170,
-       70
-      ],
-      "lum": 30,
-      "ruban_lum": 35,
-      "intro": [
-       {
-        "couleur": [
-         150,
-         0,
-         0
+         160,
+         60
         ],
         "lum": 30,
         "duree": 1.5
-       },
-       {
-        "couleur": [
-         255,
-         70,
-         0
-        ],
-        "lum": 30,
-        "duree": 2.5
-       },
-       {
-        "couleur": [
-         255,
-         120,
-         20
-        ],
-        "lum": 30,
-        "duree": 4.6
-       },
-       {
-        "couleur": [
-         255,
-         200,
-         110
-        ],
-        "lum": 30,
-        "duree": 1.2
        }
       ]
      }
     }
    },
    "sons": [
-    "coq",
-    "oiseaux"
+    "lever"
    ],
-   "fichier": "sounds/jour.mp3",
    "voix": {
     "reveil": "Le soleil se lève sur Thiercelieux. Tout le village se réveille… ouvrez les yeux."
    }
