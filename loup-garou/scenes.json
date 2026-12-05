@@ -2374,7 +2374,7 @@
    "couleur": "#b8892d",
    "lumiere": {
     "mode": "white",
-    "lum": 22,
+    "lum": 20,
     "temp": 30,
     "ruban_lum": 28,
     "par_position": {
@@ -2387,6 +2387,24 @@
       ],
       "lum": 28,
       "ruban_lum": 28
+     },
+     "canape_g": {
+      "mode": "static",
+      "couleur": [
+       255,
+       110,
+       20
+      ],
+      "lum": 20
+     },
+     "canape_d": {
+      "mode": "static",
+      "couleur": [
+       255,
+       110,
+       20
+      ],
+      "lum": 20
      }
     }
    },
