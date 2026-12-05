@@ -319,15 +319,29 @@
     }
   }
 
+  let jetonScene = 0;
+  function envoyerScene(id, suite, essai = 0) {
+    const jeton = ++jetonScene;
+    api("api/scene/" + encodeURIComponent(id), suite ? { suite: true } : {})
+      .then((e) => { serveur = true; afficherEtat(e); })
+      .catch(() => {
+        // ordre perdu (Wi-Fi) : on réessaie, sauf si un autre bouton a été appuyé entre-temps
+        if (essai < 2) setTimeout(() => { if (jeton === jetonScene) { jetonScene--; envoyerScene(id, suite, essai + 1); } }, 700);
+        else afficherEtat(null);
+      });
+  }
   function lancer(s, depuisEnchainement, suite) {
     if (!depuisEnchainement) jetonEnchainement++;  // un autre bouton arrête l'enchaînement en cours
     if (s.enchainement) return enchainer(s);
     document.querySelectorAll(".bouton").forEach((b) => b.classList.toggle("actif", b.dataset.id === s.id));
     document.documentElement.style.setProperty("--lueur", s.id === "stop" ? "#000" : (s.couleur || "#000"));
-    const finNarration = Sons.jouer(s, fichiers[s.id], precedente);
+    // les lumières d'abord (envoi immédiat, nouvel essai si le Wi-Fi a raté l'ordre), puis le son :
+    // un souci de son ne doit jamais empêcher les lumières de changer
+    envoyerScene(s.id, suite);
+    let finNarration = null;
+    try { finNarration = Sons.jouer(s, fichiers[s.id], precedente); } catch (e) { console.error("son :", e); }
     precedente = s;
     if (navigator.vibrate) navigator.vibrate(30);
-    if (serveur) api("api/scene/" + encodeURIComponent(s.id), suite ? { suite: true } : {}).then(afficherEtat).catch(() => afficherEtat(null));
     return finNarration;
   }
 

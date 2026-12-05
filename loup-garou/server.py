@@ -230,6 +230,10 @@ class AmpouleTuya:
         print(f"   ℹ️  {self.nom} : réglages lus depuis le cloud Tuya ({', '.join(f'{k}={v}' for k, v in caps.items() if not k.startswith('value'))})")
 
 
+    def perime(self):
+        """Vrai si l'ordre en attente appartient à une scène déjà remplacée (fixé par le Pilote)."""
+        return False
+
     def _envoyer(self, cle, fn, *args, rapide=False):
         with self.verrou:
             now = time.time()
@@ -244,7 +248,13 @@ class AmpouleTuya:
                 time.sleep(attente)
             self.historique = [t for t in self.historique if time.time() - t < FENETRE]
             if len(self.historique) >= MAX_PAR_FENETRE:
-                time.sleep(max(0.0, self.historique[0] + FENETRE - time.time()))
+                # trop d'ordres récents : on patiente, mais si une nouvelle scène est arrivée entre-temps,
+                # cet ordre est périmé et on l'abandonne (sinon la lampe resterait sur l'ancienne scène)
+                fin_attente = self.historique[0] + FENETRE
+                while time.time() < fin_attente:
+                    if self.perime():
+                        return
+                    time.sleep(min(0.1, max(0.0, fin_attente - time.time())))
             self.historique.append(time.time())
             try:
                 if not self.ok and time.time() < self.prochain_essai:
@@ -453,6 +463,7 @@ class Pilote(threading.Thread):
     def __init__(self, ampoule, index):
         super().__init__(daemon=True)
         self.ampoule = ampoule
+        ampoule.perime = lambda: self.changement.is_set()  # une nouvelle scène attend : ordres en retard abandonnés
         self.index = index
         self.programme = None
         self.actuel = None  # dernière couleur envoyée, pour les transitions douces
